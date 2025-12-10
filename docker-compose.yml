@@ -1,6 +1,24 @@
 version: '3.8'
 
 services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: military-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/military_db
+      SPRING_DATASOURCE_USERNAME: military_user
+      SPRING_DATASOURCE_PASSWORD: military_pass
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - military-network
+
   postgres:
     image: postgres:15-alpine
     container_name: military-db
@@ -9,12 +27,11 @@ services:
       POSTGRES_DB: military_db
       POSTGRES_USER: military_user
       POSTGRES_PASSWORD: military_pass
-      PGDATA: /var/lib/postgresql/data/pgdata
-    ports:
-      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./init-db:/docker-entrypoint-initdb.d
+    ports:
+      - "5432:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U military_user -d military_db"]
       interval: 10s
@@ -25,7 +42,6 @@ services:
 
 volumes:
   postgres_data:
-    driver: local
 
 networks:
   military-network:
