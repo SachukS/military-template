@@ -3,9 +3,67 @@ spring:
   application:
     name: military-api
 
+  # Default active profile for local runs. Change or remove for production/Postgres usage.
+  profiles:
+    active: local
+
   # Database Configuration
   datasource:
     url: jdbc:postgresql://localhost:5432/military_db
     username: military_user
     password: military_pass
     driver-class-name: org.postgresql.Driver
+
+  # JPA/Hibernate Configuration
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        use_sql_comments: true
+        jdbc:
+          batch_size: 20
+          fetch_size: 50
+        order_inserts: true
+        order_updates: true
+    show-sql: false
+    open-in-view: false
+
+  # Jackson Configuration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    ua.edu.viti.military: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "[%d{yyyy-MM-dd HH:mm:ss}] %logger{36} - %msg%n"
+
+# Server Configuration
+server:
+  servlet:
+    context-path: /
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# Swagger/OpenAPI Configuration
+springdoc:
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+  show-actuator: false
