@@ -1,7 +1,9 @@
 package ua.edu.viti.military.exception;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
@@ -10,6 +12,8 @@ import java.time.LocalDateTime;
  */
 @Getter
 @AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class ErrorResponse {
     private LocalDateTime timestamp;
     private int status;
