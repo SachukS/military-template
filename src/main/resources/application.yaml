@@ -1,11 +1,29 @@
-# Spring Application Configuration
 spring:
   application:
     name: military-api
 
-  # Database Configuration
   datasource:
     url: jdbc:postgresql://localhost:5432/military_db
     username: military_user
     password: military_pass
     driver-class-name: org.postgresql.Driver
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+    drop-first: false
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+# ВАЖЛИВО: Слово 'app' має бути притиснуте до лівого краю!
+app:
+  jwt:
+    secret: ThisIsAVerySecretKeyThatIsAtLeast256BitsLongForSecurityReasons123
+    expiration-ms: 86400000
