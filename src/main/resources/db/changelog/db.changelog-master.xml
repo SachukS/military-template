@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!-- Stage 2: Database Schema Migration -->
+    <!-- Основна схема для системи управління військовими підрозділами та персоналом -->
+
+    <!-- 1. Створення таблиць структури -->
+    <include file="db/changelog/changes/001-create-unit-types.xml"/>
+    <include file="db/changelog/changes/002-create-military-units.xml"/>
+    <include file="db/changelog/changes/003-create-personnel.xml"/>
+    <include file="db/changelog/changes/004-create-movement-log.xml"/>
+    <include file="db/changelog/changes/005-create-indexes.xml"/>
+
+    <!-- 2. Seed data (тестові дані) -->
+    <include file="db/changelog/data/seed-unit-types.xml"/>
+    <include file="db/changelog/data/seed-military-units.xml"/>
+    <include file="db/changelog/data/seed-personnel.xml"/>
+
+</databaseChangeLog>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="003-create-personnel" author="military-dev">
+        <comment>Створення таблиці військового персоналу</comment>
+
+        <createTable tableName="personnel">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="military_id" type="VARCHAR(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <column name="first_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="last_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="middle_name" type="VARCHAR(100)"/>
+
+            <column name="rank" type="VARCHAR(255)">
+                <constraints nullable="false" checkConstraint="rank IN ('PRIVATE','SENIOR_PRIVATE','CORPORAL','SENIOR_CORPORAL','SERGEANT','SENIOR_SERGEANT','MASTER_SERGEANT','LIEUTENANT','SENIOR_LIEUTENANT','CAPTAIN','MAJOR','LIEUTENANT_COLONEL','COLONEL')"/>
+            </column>
+
+            <column name="specialization" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="contract_start_date" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="contract_end_date" type="DATE">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="security_clearance" type="VARCHAR(255)">
+                <constraints checkConstraint="security_clearance IN ('UNCLASSIFIED','CONFIDENTIAL','SECRET','TOP_SECRET')"/>
+            </column>
+
+            <column name="medical_category" type="VARCHAR(255)">
+                <constraints checkConstraint="medical_category IN ('A1','A2','A3','B1','B2','C')"/>
+            </column>
+
+            <column name="phone_number" type="VARCHAR(20)"/>
+
+            <column name="email" type="VARCHAR(100)"/>
+
+            <column name="military_unit_id" type="BIGINT">
+                <constraints foreignKeyName="fk_personnel_military_units"
+                             references="military_units(id)"/>
+            </column>
+
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="personnel"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

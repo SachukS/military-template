@@ -73,6 +73,12 @@
             <version>2.3.0</version>
         </dependency>
 
+        <!-- Liquibase для версійного управління БД -->
+        <dependency>
+            <groupId>org.liquibase</groupId>
+            <artifactId>liquibase-core</artifactId>
+        </dependency>
+
         <!-- Testing -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

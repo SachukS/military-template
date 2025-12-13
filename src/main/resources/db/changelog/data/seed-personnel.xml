@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="seed-personnel" author="military-dev">
+        <comment>Завантаження тестового військового персоналу</comment>
+
+        <!-- Командир полку (полковник) -->
+        <insert tableName="personnel">
+            <column name="military_id" value="MZ-POL-001-CMDR"/>
+            <column name="first_name" value="Іван"/>
+            <column name="last_name" value="Петренко"/>
+            <column name="middle_name" value="Вікторович"/>
+            <column name="rank" value="COLONEL"/>
+            <column name="specialization" value="Тактика та стратегія"/>
+            <column name="contract_start_date" value="2010-01-01"/>
+            <column name="contract_end_date" value="2030-12-31"/>
+            <column name="security_clearance" value="TOP_SECRET"/>
+            <column name="medical_category" value="A1"/>
+            <column name="phone_number" value="+380501234567"/>
+            <column name="email" value="i.petrenko@mil.gov.ua"/>
+            <column name="military_unit_id" value="1"/>
+        </insert>
+
+        <!-- Командир батальйону -->
+        <insert tableName="personnel">
+            <column name="military_id" value="MZ-BAT-001-CMDR"/>
+            <column name="first_name" value="Сергій"/>
+            <column name="last_name" value="Коваль"/>
+            <column name="middle_name" value="Олегович"/>
+            <column name="rank" value="MAJOR"/>
+            <column name="specialization" value="Командування та управління"/>
+            <column name="contract_start_date" value="2012-06-01"/>
+            <column name="contract_end_date" value="2028-05-31"/>
+            <column name="security_clearance" value="SECRET"/>
+            <column name="medical_category" value="A1"/>
+            <column name="phone_number" value="+380501234568"/>
+            <column name="email" value="s.koval@mil.gov.ua"/>
+            <column name="military_unit_id" value="2"/>
+        </insert>
+
+        <!-- Командир роти -->
+        <insert tableName="personnel">
+            <column name="military_id" value="ROT-1-1-CMDR"/>
+            <column name="first_name" value="Андрій"/>
+            <column name="last_name" value="Левицький"/>
+            <column name="rank" value="CAPTAIN"/>
+            <column name="specialization" value="Командування ротою"/>
+            <column name="contract_start_date" value="2014-09-01"/>
+            <column name="contract_end_date" value="2026-08-31"/>
+            <column name="security_clearance" value="CONFIDENTIAL"/>
+            <column name="medical_category" value="A2"/>
+            <column name="phone_number" value="+380501234569"/>
+            <column name="email" value="a.levytskyi@mil.gov.ua"/>
+            <column name="military_unit_id" value="4"/>
+        </insert>
+
+        <!-- Старший сержант -->
+        <insert tableName="personnel">
+            <column name="military_id" value="ROT-1-1-SGT-001"/>
+            <column name="first_name" value="Максим"/>
+            <column name="last_name" value="Виноградов"/>
+            <column name="rank" value="SENIOR_SERGEANT"/>
+            <column name="specialization" value="Механік-водій"/>
+            <column name="contract_start_date" value="2016-03-15"/>
+            <column name="contract_end_date" value="2026-03-14"/>
+            <column name="security_clearance" value="UNCLASSIFIED"/>
+            <column name="medical_category" value="A1"/>
+            <column name="phone_number" value="+380501234570"/>
+            <column name="email" value="m.vinogradov@mil.gov.ua"/>
+            <column name="military_unit_id" value="4"/>
+        </insert>
+
+        <!-- Молодший сержант -->
+        <insert tableName="personnel">
+            <column name="military_id" value="ROT-1-1-SGT-002"/>
+            <column name="first_name" value="Олег"/>
+            <column name="last_name" value="Васильєв"/>
+            <column name="rank" value="SERGEANT"/>
+            <column name="specialization" value="Стрілець"/>
+            <column name="contract_start_date" value="2017-05-20"/>
+            <column name="contract_end_date" value="2025-05-19"/>
+            <column name="security_clearance" value="UNCLASSIFIED"/>
+            <column name="medical_category" value="B1"/>
+            <column name="phone_number" value="+380501234571"/>
+            <column name="email" value="o.vasilyev@mil.gov.ua"/>
+            <column name="military_unit_id" value="4"/>
+        </insert>
+
+        <!-- Первопривідник -->
+        <insert tableName="personnel">
+            <column name="military_id" value="ROT-1-1-PRIV-001"/>
+            <column name="first_name" value="Дмитро"/>
+            <column name="last_name" value="Кравець"/>
+            <column name="rank" value="SENIOR_PRIVATE"/>
+            <column name="specialization" value="Стрілець"/>
+            <column name="contract_start_date" value="2018-08-01"/>
+            <column name="contract_end_date" value="2025-07-31"/>
+            <column name="security_clearance" value="UNCLASSIFIED"/>
+            <column name="medical_category" value="A2"/>
+            <column name="phone_number" value="+380501234572"/>
+            <column name="email" value="d.kravets@mil.gov.ua"/>
+            <column name="military_unit_id" value="4"/>
+        </insert>
+
+        <!-- Рядовий -->
+        <insert tableName="personnel">
+            <column name="military_id" value="ROT-1-1-PRIV-002"/>
+            <column name="first_name" value="Павло"/>
+            <column name="last_name" value="Шевченко"/>
+            <column name="rank" value="PRIVATE"/>
+            <column name="specialization" value="Стрілець"/>
+            <column name="contract_start_date" value="2023-03-01"/>
+            <column name="contract_end_date" value="2026-02-28"/>
+            <column name="security_clearance" value="UNCLASSIFIED"/>
+            <column name="medical_category" value="A1"/>
+            <column name="phone_number" value="+380501234573"/>
+            <column name="email" value="p.shevchenko@mil.gov.ua"/>
+            <column name="military_unit_id" value="4"/>
+        </insert>
+
+    </changeSet>
+
+</databaseChangeLog>

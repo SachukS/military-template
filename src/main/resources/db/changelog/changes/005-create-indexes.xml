@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="005-create-indexes" author="military-dev">
+        <comment>Створення індексів для оптимізації запитів</comment>
+
+        <!-- Індекси для unit_types -->
+        <createIndex indexName="idx_unit_types_code" tableName="unit_types">
+            <column name="code"/>
+        </createIndex>
+
+        <createIndex indexName="idx_unit_types_hierarchy" tableName="unit_types">
+            <column name="hierarchy"/>
+        </createIndex>
+
+        <!-- Індекси для military_units -->
+        <createIndex indexName="idx_military_units_code" tableName="military_units">
+            <column name="code"/>
+        </createIndex>
+
+        <createIndex indexName="idx_military_units_unit_type" tableName="military_units">
+            <column name="unit_type_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_military_units_parent" tableName="military_units">
+            <column name="parent_unit_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_military_units_commander" tableName="military_units">
+            <column name="commander_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_military_units_created_at" tableName="military_units">
+            <column name="created_at"/>
+        </createIndex>
+
+        <!-- Індекси для personnel -->
+        <createIndex indexName="idx_personnel_military_id" tableName="personnel">
+            <column name="military_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_personnel_rank" tableName="personnel">
+            <column name="rank"/>
+        </createIndex>
+
+        <createIndex indexName="idx_personnel_military_unit" tableName="personnel">
+            <column name="military_unit_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_personnel_contract_end" tableName="personnel">
+            <column name="contract_end_date"/>
+        </createIndex>
+
+        <createIndex indexName="idx_personnel_created_at" tableName="personnel">
+            <column name="created_at"/>
+        </createIndex>
+
+        <!-- Комбіновані індекси для частих запитів -->
+        <createIndex indexName="idx_personnel_unit_rank" tableName="personnel">
+            <column name="military_unit_id"/>
+            <column name="rank"/>
+        </createIndex>
+
+        <createIndex indexName="idx_personnel_name" tableName="personnel">
+            <column name="first_name"/>
+            <column name="last_name"/>
+        </createIndex>
+
+    </changeSet>
+
+</databaseChangeLog>
