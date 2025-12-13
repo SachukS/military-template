@@ -3,6 +3,7 @@ package ua.edu.viti.military.service;
 import ua.edu.viti.military.dto.PersonnelDto;
 import ua.edu.viti.military.exception.BusinessRuleException;
 import ua.edu.viti.military.exception.ResourceNotFoundException;
+import ua.edu.viti.military.mapper.PersonnelMapper;
 import ua.edu.viti.military.model.entity.MilitaryUnit;
 import ua.edu.viti.military.model.entity.Personnel;
 import ua.edu.viti.military.repository.MilitaryUnitRepository;
@@ -27,13 +28,14 @@ import java.util.stream.Collectors;
 public class PersonnelService {
     private final PersonnelRepository personnelRepository;
     private final MilitaryUnitRepository militaryUnitRepository;
+    private final PersonnelMapper personnelMapper;
 
     /**
      * Get all personnel.
      */
     public List<PersonnelDto> getAll() {
         return personnelRepository.findAll().stream()
-                .map(this::convertToDto)
+                .map(personnelMapper::toDto)
                 .collect(Collectors.toList());
     }
 
@@ -43,7 +45,7 @@ public class PersonnelService {
     public PersonnelDto getById(Long id) {
         Personnel personnel = personnelRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Personnel with ID " + id + " not found"));
-        return convertToDto(personnel);
+        return personnelMapper.toDto(personnel);
     }
 
     /**
@@ -54,7 +56,7 @@ public class PersonnelService {
                 .orElseThrow(() -> new ResourceNotFoundException("Military unit with ID " + unitId + " not found"));
 
         return personnelRepository.findByMilitaryUnitId(unitId).stream()
-                .map(this::convertToDto)
+                .map(personnelMapper::toDto)
                 .collect(Collectors.toList());
     }
 
@@ -63,7 +65,7 @@ public class PersonnelService {
      */
     public List<PersonnelDto> getByRank(String rank) {
         return personnelRepository.findByRank(rank).stream()
-                .map(this::convertToDto)
+                .map(personnelMapper::toDto)
                 .collect(Collectors.toList());
     }
 
@@ -106,7 +108,7 @@ public class PersonnelService {
 
         Personnel saved = personnelRepository.save(personnel);
         log.info("Created new personnel: {} {} (ID: {})", saved.getFirstName(), saved.getLastName(), saved.getMilitaryId());
-        return convertToDto(saved);
+        return personnelMapper.toDto(saved);
     }
 
     /**
@@ -170,7 +172,7 @@ public class PersonnelService {
 
         Personnel updated = personnelRepository.save(personnel);
         log.info("Updated personnel: {} {}", updated.getFirstName(), updated.getLastName());
-        return convertToDto(updated);
+        return personnelMapper.toDto(updated);
     }
 
     /**
@@ -188,30 +190,7 @@ public class PersonnelService {
      */
     public List<PersonnelDto> searchByName(String firstName, String lastName) {
         return personnelRepository.findByFirstNameContainingOrLastNameContainingIgnoreCase(firstName, lastName).stream()
-                .map(this::convertToDto)
+                .map(personnelMapper::toDto)
                 .collect(Collectors.toList());
-    }
-
-    /**
-     * Convert entity to DTO.
-     */
-    private PersonnelDto convertToDto(Personnel personnel) {
-        return new PersonnelDto(
-                personnel.getId(),
-                personnel.getMilitaryId(),
-                personnel.getFirstName(),
-                personnel.getLastName(),
-                personnel.getMiddleName(),
-                personnel.getRank(),
-                personnel.getSpecialization(),
-                personnel.getContractStartDate(),
-                personnel.getContractEndDate(),
-                personnel.getSecurityClearance(),
-                personnel.getMedicalCategory(),
-                personnel.getPhoneNumber(),
-                personnel.getEmail(),
-                personnel.getMilitaryUnit() != null ? personnel.getMilitaryUnit().getId() : null,
-                personnel.getMilitaryUnit() != null ? personnel.getMilitaryUnit().getName() : null
-        );
     }
 }

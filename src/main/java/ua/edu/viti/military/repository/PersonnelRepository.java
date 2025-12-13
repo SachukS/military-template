@@ -1,7 +1,6 @@
 package ua.edu.viti.military.repository;
 
 import ua.edu.viti.military.model.entity.Personnel;
-import ua.edu.viti.military.model.enums.Rank;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

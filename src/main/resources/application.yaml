@@ -43,6 +43,11 @@ spring:
       write-dates-as-timestamps: false
     default-property-inclusion: non_null
 
+# JWT Configuration
+jwt:
+  secret: mySecretKeyForMilitaryApplicationThatIsLongEnoughFor256BitHSHA
+  expiration: 86400000 # 24 hours in milliseconds
+
 # Logging Configuration
 logging:
   level:

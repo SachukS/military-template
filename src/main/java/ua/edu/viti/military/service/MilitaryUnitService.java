@@ -2,6 +2,7 @@ package ua.edu.viti.military.service;
 
 import ua.edu.viti.military.dto.MilitaryUnitDto;
 import ua.edu.viti.military.exception.ResourceNotFoundException;
+import ua.edu.viti.military.mapper.MilitaryUnitMapper;
 import ua.edu.viti.military.model.entity.MilitaryUnit;
 import ua.edu.viti.military.model.entity.UnitType;
 import ua.edu.viti.military.repository.MilitaryUnitRepository;
@@ -24,13 +25,14 @@ import java.util.stream.Collectors;
 public class MilitaryUnitService {
     private final MilitaryUnitRepository militaryUnitRepository;
     private final UnitTypeRepository unitTypeRepository;
+    private final MilitaryUnitMapper militaryUnitMapper;
 
     /**
      * Get all military units.
      */
     public List<MilitaryUnitDto> getAll() {
         return militaryUnitRepository.findAll().stream()
-                .map(this::convertToDto)
+                .map(militaryUnitMapper::toDto)
                 .collect(Collectors.toList());
     }
 
@@ -40,7 +42,7 @@ public class MilitaryUnitService {
     public MilitaryUnitDto getById(Long id) {
         MilitaryUnit unit = militaryUnitRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Military unit with ID " + id + " not found"));
-        return convertToDto(unit);
+        return militaryUnitMapper.toDto(unit);
     }
 
     /**
@@ -51,7 +53,7 @@ public class MilitaryUnitService {
                 .orElseThrow(() -> new ResourceNotFoundException("Unit type with ID " + unitTypeId + " not found"));
 
         return militaryUnitRepository.findByUnitTypeId(unitTypeId).stream()
-                .map(this::convertToDto)
+                .map(militaryUnitMapper::toDto)
                 .collect(Collectors.toList());
     }
 
@@ -72,7 +74,7 @@ public class MilitaryUnitService {
 
         MilitaryUnit saved = militaryUnitRepository.save(unit);
         log.info("Created new military unit: {} of type {}", saved.getName(), unitType.getName());
-        return convertToDto(saved);
+        return militaryUnitMapper.toDto(saved);
     }
 
     /**
@@ -103,7 +105,7 @@ public class MilitaryUnitService {
 
         MilitaryUnit updated = militaryUnitRepository.save(unit);
         log.info("Updated military unit: {}", updated.getName());
-        return convertToDto(updated);
+        return militaryUnitMapper.toDto(updated);
     }
 
     /**
@@ -122,23 +124,7 @@ public class MilitaryUnitService {
      */
     public List<MilitaryUnitDto> searchByName(String keyword) {
         return militaryUnitRepository.searchByName(keyword).stream()
-                .map(this::convertToDto)
+                .map(militaryUnitMapper::toDto)
                 .collect(Collectors.toList());
-    }
-
-    /**
-     * Convert entity to DTO.
-     */
-    private MilitaryUnitDto convertToDto(MilitaryUnit unit) {
-        return new MilitaryUnitDto(
-                unit.getId(),
-                unit.getName(),
-                unit.getCode(),
-                unit.getUnitType().getId(),
-                unit.getUnitType().getName(),
-                unit.getLocation(),
-                unit.getStrength(),
-                unit.getCurrentStrength()
-        );
     }
 }

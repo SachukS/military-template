@@ -8,16 +8,21 @@
     <!-- Stage 2: Database Schema Migration -->
     <!-- Основна схема для системи управління військовими підрозділами та персоналом -->
 
-    <!-- 1. Створення таблиць структури -->
+    <!-- 1. Створення таблиць структури (порядок важливий!) -->
     <include file="db/changelog/changes/001-create-unit-types.xml"/>
-    <include file="db/changelog/changes/002-create-military-units.xml"/>
     <include file="db/changelog/changes/003-create-personnel.xml"/>
+    <include file="db/changelog/changes/002-create-military-units.xml"/>
     <include file="db/changelog/changes/004-create-movement-log.xml"/>
     <include file="db/changelog/changes/005-create-indexes.xml"/>
+    
+    <!-- Stage 2.2: Authentication Tables -->
+    <include file="db/changelog/changes/006-create-roles.xml"/>
+    <include file="db/changelog/changes/007-create-users.xml"/>
 
     <!-- 2. Seed data (тестові дані) -->
     <include file="db/changelog/data/seed-unit-types.xml"/>
     <include file="db/changelog/data/seed-military-units.xml"/>
     <include file="db/changelog/data/seed-personnel.xml"/>
+    <include file="db/changelog/data/seed-roles.xml"/>
 
 </databaseChangeLog>

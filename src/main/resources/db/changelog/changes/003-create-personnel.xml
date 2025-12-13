@@ -55,10 +55,7 @@
 
             <column name="email" type="VARCHAR(100)"/>
 
-            <column name="military_unit_id" type="BIGINT">
-                <constraints foreignKeyName="fk_personnel_military_units"
-                             references="military_units(id)"/>
-            </column>
+            <column name="military_unit_id" type="BIGINT"/>
 
             <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
                 <constraints nullable="false"/>

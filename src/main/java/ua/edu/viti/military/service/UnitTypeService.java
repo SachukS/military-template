@@ -3,6 +3,7 @@ package ua.edu.viti.military.service;
 import ua.edu.viti.military.dto.UnitTypeDto;
 import ua.edu.viti.military.exception.ResourceAlreadyExistsException;
 import ua.edu.viti.military.exception.ResourceNotFoundException;
+import ua.edu.viti.military.mapper.UnitTypeMapper;
 import ua.edu.viti.military.model.entity.UnitType;
 import ua.edu.viti.military.repository.UnitTypeRepository;
 import lombok.RequiredArgsConstructor;
@@ -22,13 +23,14 @@ import java.util.stream.Collectors;
 @Slf4j
 public class UnitTypeService {
     private final UnitTypeRepository unitTypeRepository;
+    private final UnitTypeMapper unitTypeMapper;
 
     /**
      * Get all unit types.
      */
     public List<UnitTypeDto> getAll() {
         return unitTypeRepository.findAll().stream()
-                .map(this::convertToDto)
+                .map(unitTypeMapper::toDto)
                 .collect(Collectors.toList());
     }
 
@@ -38,7 +40,7 @@ public class UnitTypeService {
     public UnitTypeDto getById(Long id) {
         UnitType unitType = unitTypeRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Unit type with ID " + id + " not found"));
-        return convertToDto(unitType);
+        return unitTypeMapper.toDto(unitType);
     }
 
     /**
@@ -47,7 +49,7 @@ public class UnitTypeService {
     public UnitTypeDto getByCode(String code) {
         UnitType unitType = unitTypeRepository.findByCode(code)
                 .orElseThrow(() -> new ResourceNotFoundException("Unit type with code '" + code + "' not found"));
-        return convertToDto(unitType);
+        return unitTypeMapper.toDto(unitType);
     }
 
     /**
@@ -59,16 +61,10 @@ public class UnitTypeService {
                     throw new ResourceAlreadyExistsException("Unit type with code '" + dto.getCode() + "' already exists");
                 });
 
-        UnitType unitType = new UnitType();
-        unitType.setName(dto.getName());
-        unitType.setCode(dto.getCode());
-        unitType.setDescription(dto.getDescription());
-        unitType.setHierarchy(dto.getHierarchy());
-        unitType.setTypicalSize(dto.getTypicalSize());
-
+        UnitType unitType = unitTypeMapper.toEntity(dto);
         UnitType saved = unitTypeRepository.save(unitType);
         log.info("Created new unit type: {} ({})", saved.getName(), saved.getCode());
-        return convertToDto(saved);
+        return unitTypeMapper.toDto(saved);
     }
 
     /**
@@ -104,7 +100,7 @@ public class UnitTypeService {
 
         UnitType updated = unitTypeRepository.save(unitType);
         log.info("Updated unit type: {}", updated.getName());
-        return convertToDto(updated);
+        return unitTypeMapper.toDto(updated);
     }
 
     /**
@@ -123,21 +119,7 @@ public class UnitTypeService {
      */
     public List<UnitTypeDto> searchByName(String keyword) {
         return unitTypeRepository.findByNameContainingIgnoreCase(keyword).stream()
-                .map(this::convertToDto)
+                .map(unitTypeMapper::toDto)
                 .collect(Collectors.toList());
-    }
-
-    /**
-     * Convert entity to DTO.
-     */
-    private UnitTypeDto convertToDto(UnitType unitType) {
-        return new UnitTypeDto(
-                unitType.getId(),
-                unitType.getName(),
-                unitType.getCode(),
-                unitType.getDescription(),
-                unitType.getHierarchy(),
-                unitType.getTypicalSize()
-        );
     }
 }

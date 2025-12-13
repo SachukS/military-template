@@ -57,6 +57,14 @@
             </column>
         </createTable>
 
+        <!-- Додання зв'язків (FK) після створення обох таблиць -->
+        <addForeignKeyConstraint 
+            baseTableName="personnel" 
+            baseColumnNames="military_unit_id"
+            constraintName="fk_personnel_military_units"
+            referencedTableName="military_units"
+            referencedColumnNames="id"/>
+
         <rollback>
             <dropTable tableName="military_units"/>
         </rollback>

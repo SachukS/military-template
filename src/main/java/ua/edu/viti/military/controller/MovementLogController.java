@@ -18,7 +18,6 @@ import ua.edu.viti.military.service.MovementLogService;
 
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * REST контролер для управління логуванням переміщень персоналу
@@ -41,11 +40,7 @@ public class MovementLogController {
     @ApiResponse(responseCode = "200", description = "Список переміщень отримано успішно")
     public ResponseEntity<List<MovementLogDto>> getAll() {
         log.debug("GET /api/movement-log - отримання всіх переміщень");
-        List<MovementLogDto> movements = movementLogService.getAll()
-            .stream()
-            .map(this::toDto)
-            .collect(Collectors.toList());
-        return ResponseEntity.ok(movements);
+        return ResponseEntity.ok(movementLogService.getAll());
     }
 
     /**
@@ -62,8 +57,7 @@ public class MovementLogController {
         @PathVariable Long id
     ) {
         log.debug("GET /api/movement-log/{} - отримання переміщення", id);
-        MovementLog movement = movementLogService.getById(id);
-        return ResponseEntity.ok(toDto(movement));
+        return ResponseEntity.ok(movementLogService.getById(id));
     }
 
     /**
@@ -77,11 +71,7 @@ public class MovementLogController {
         @PathVariable Long personnelId
     ) {
         log.debug("GET /api/movement-log/personnel/{} - отримання переміщень персоналу", personnelId);
-        List<MovementLogDto> movements = movementLogService.getPersonnelMovements(personnelId)
-            .stream()
-            .map(this::toDto)
-            .collect(Collectors.toList());
-        return ResponseEntity.ok(movements);
+        return ResponseEntity.ok(movementLogService.getPersonnelMovements(personnelId));
     }
 
     /**
@@ -95,11 +85,7 @@ public class MovementLogController {
         @PathVariable Long unitId
     ) {
         log.debug("GET /api/movement-log/from-unit/{} - отримання переміщень з підрозділу", unitId);
-        List<MovementLogDto> movements = movementLogService.getMovementsFromUnit(unitId)
-            .stream()
-            .map(this::toDto)
-            .collect(Collectors.toList());
-        return ResponseEntity.ok(movements);
+        return ResponseEntity.ok(movementLogService.getMovementsFromUnit(unitId));
     }
 
     /**
@@ -113,11 +99,7 @@ public class MovementLogController {
         @PathVariable Long unitId
     ) {
         log.debug("GET /api/movement-log/to-unit/{} - отримання переміщень до підрозділу", unitId);
-        List<MovementLogDto> movements = movementLogService.getMovementsToUnit(unitId)
-            .stream()
-            .map(this::toDto)
-            .collect(Collectors.toList());
-        return ResponseEntity.ok(movements);
+        return ResponseEntity.ok(movementLogService.getMovementsToUnit(unitId));
     }
 
     /**
@@ -131,11 +113,7 @@ public class MovementLogController {
         @PathVariable MovementLog.MovementType type
     ) {
         log.debug("GET /api/movement-log/type/{} - отримання переміщень типу", type);
-        List<MovementLogDto> movements = movementLogService.getMovementsByType(type)
-            .stream()
-            .map(this::toDto)
-            .collect(Collectors.toList());
-        return ResponseEntity.ok(movements);
+        return ResponseEntity.ok(movementLogService.getMovementsByType(type));
     }
 
     /**
@@ -151,11 +129,7 @@ public class MovementLogController {
         @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd HH:mm:ss") LocalDateTime endDate
     ) {
         log.debug("GET /api/movement-log/date-range - отримання переміщень з {} до {}", startDate, endDate);
-        List<MovementLogDto> movements = movementLogService.getMovementsBetweenDates(startDate, endDate)
-            .stream()
-            .map(this::toDto)
-            .collect(Collectors.toList());
-        return ResponseEntity.ok(movements);
+        return ResponseEntity.ok(movementLogService.getMovementsBetweenDates(startDate, endDate));
     }
 
     /**
@@ -174,10 +148,8 @@ public class MovementLogController {
         @Parameter(description = "Хто записав (ПІБ)") @RequestParam String createdBy
     ) {
         log.info("POST /api/movement-log/assignment - реєстрація назначення персоналу");
-        MovementLog movement = movementLogService.recordAssignment(
-            personnelId, toUnitId, reason, createdBy
-        );
-        return ResponseEntity.status(HttpStatus.CREATED).body(toDto(movement));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(movementLogService.recordAssignment(personnelId, toUnitId, reason, createdBy));
     }
 
     /**
@@ -197,10 +169,8 @@ public class MovementLogController {
         @Parameter(description = "Хто записав (ПІБ)") @RequestParam String createdBy
     ) {
         log.info("POST /api/movement-log/transfer - реєстрація передислокації");
-        MovementLog movement = movementLogService.recordTransfer(
-            personnelId, fromUnitId, toUnitId, reason, createdBy
-        );
-        return ResponseEntity.status(HttpStatus.CREATED).body(toDto(movement));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(movementLogService.recordTransfer(personnelId, fromUnitId, toUnitId, reason, createdBy));
     }
 
     /**
@@ -218,10 +188,8 @@ public class MovementLogController {
         @Parameter(description = "Хто записав (ПІБ)") @RequestParam String createdBy
     ) {
         log.info("POST /api/movement-log/promotion - реєстрація просування");
-        MovementLog movement = movementLogService.recordPromotion(
-            personnelId, reason, createdBy
-        );
-        return ResponseEntity.status(HttpStatus.CREATED).body(toDto(movement));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(movementLogService.recordPromotion(personnelId, reason, createdBy));
     }
 
     /**
@@ -239,10 +207,8 @@ public class MovementLogController {
         @Parameter(description = "Хто записав (ПІБ)") @RequestParam String createdBy
     ) {
         log.info("POST /api/movement-log/discharge - реєстрація звільнення");
-        MovementLog movement = movementLogService.recordDischarge(
-            personnelId, reason, createdBy
-        );
-        return ResponseEntity.status(HttpStatus.CREATED).body(toDto(movement));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(movementLogService.recordDischarge(personnelId, reason, createdBy));
     }
 
     /**
@@ -255,26 +221,5 @@ public class MovementLogController {
         log.debug("GET /api/movement-log/statistics/month");
         long count = movementLogService.getMovementsThisMonth();
         return ResponseEntity.ok(count);
-    }
-
-    /**
-     * Конвертувати Entity в DTO
-     */
-    private MovementLogDto toDto(MovementLog movement) {
-        return MovementLogDto.builder()
-            .id(movement.getId())
-            .personnelId(movement.getPersonnel().getId())
-            .personnelName(movement.getPersonnel().getFirstName() + " " 
-                + movement.getPersonnel().getLastName())
-            .fromUnitId(movement.getFromUnit() != null ? movement.getFromUnit().getId() : null)
-            .fromUnitName(movement.getFromUnit() != null ? movement.getFromUnit().getName() : null)
-            .toUnitId(movement.getToUnit() != null ? movement.getToUnit().getId() : null)
-            .toUnitName(movement.getToUnit() != null ? movement.getToUnit().getName() : null)
-            .movementDate(movement.getMovementDate())
-            .movementType(movement.getMovementType().toString())
-            .reason(movement.getReason())
-            .createdBy(movement.getCreatedBy())
-            .createdAt(movement.getCreatedAt())
-            .build();
     }
 }
