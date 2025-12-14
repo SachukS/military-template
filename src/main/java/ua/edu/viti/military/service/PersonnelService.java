@@ -8,8 +8,11 @@ import ua.edu.viti.military.model.entity.MilitaryUnit;
 import ua.edu.viti.military.model.entity.Personnel;
 import ua.edu.viti.military.repository.MilitaryUnitRepository;
 import ua.edu.viti.military.repository.PersonnelRepository;
+import ua.edu.viti.military.service.metrics.MetricsService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,10 +32,12 @@ public class PersonnelService {
     private final PersonnelRepository personnelRepository;
     private final MilitaryUnitRepository militaryUnitRepository;
     private final PersonnelMapper personnelMapper;
+    private final MetricsService metricsService;
 
     /**
      * Get all personnel.
      */
+    @Cacheable("personnel")
     public List<PersonnelDto> getAll() {
         return personnelRepository.findAll().stream()
                 .map(personnelMapper::toDto)
@@ -42,6 +47,7 @@ public class PersonnelService {
     /**
      * Get personnel by ID.
      */
+    @Cacheable(value = "personnel", key = "#id")
     public PersonnelDto getById(Long id) {
         Personnel personnel = personnelRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Personnel with ID " + id + " not found"));
@@ -51,6 +57,7 @@ public class PersonnelService {
     /**
      * Get all personnel in a military unit.
      */
+    @Cacheable(value = "personnel_by_unit", key = "#unitId")
     public List<PersonnelDto> getByMilitaryUnit(Long unitId) {
         militaryUnitRepository.findById(unitId)
                 .orElseThrow(() -> new ResourceNotFoundException("Military unit with ID " + unitId + " not found"));
@@ -72,6 +79,7 @@ public class PersonnelService {
     /**
      * Create new personnel with validation.
      */
+    @CacheEvict(value = {"personnel", "personnel_by_unit"}, allEntries = true)
     public PersonnelDto create(PersonnelDto dto) {
         // Check if military ID is unique
         personnelRepository.findByMilitaryId(dto.getMilitaryId())
@@ -107,6 +115,7 @@ public class PersonnelService {
         personnel.setMilitaryUnit(unit);
 
         Personnel saved = personnelRepository.save(personnel);
+        metricsService.incrementPersonnelOperations("CREATE");
         log.info("Created new personnel: {} {} (ID: {})", saved.getFirstName(), saved.getLastName(), saved.getMilitaryId());
         return personnelMapper.toDto(saved);
     }
@@ -114,6 +123,7 @@ public class PersonnelService {
     /**
      * Update existing personnel.
      */
+    @CacheEvict(value = {"personnel", "personnel_by_unit"}, allEntries = true)
     public PersonnelDto update(Long id, PersonnelDto dto) {
         Personnel personnel = personnelRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Personnel with ID " + id + " not found"));
@@ -171,6 +181,7 @@ public class PersonnelService {
         }
 
         Personnel updated = personnelRepository.save(personnel);
+        metricsService.incrementPersonnelOperations("UPDATE");
         log.info("Updated personnel: {} {}", updated.getFirstName(), updated.getLastName());
         return personnelMapper.toDto(updated);
     }
@@ -178,10 +189,12 @@ public class PersonnelService {
     /**
      * Delete personnel by ID.
      */
+    @CacheEvict(value = {"personnel", "personnel_by_unit"}, allEntries = true)
     public void delete(Long id) {
         Personnel personnel = personnelRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Personnel with ID " + id + " not found"));
         personnelRepository.deleteById(id);
+        metricsService.incrementPersonnelOperations("DELETE");
         log.info("Deleted personnel with ID: {}", id);
     }
 

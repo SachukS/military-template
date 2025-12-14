@@ -3,8 +3,11 @@ package ua.edu.viti.military.service;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
+import ua.edu.viti.military.event.PersonnelMovedEvent;
 import ua.edu.viti.military.exception.ResourceNotFoundException;
 import ua.edu.viti.military.mapper.MovementLogMapper;
 import ua.edu.viti.military.model.entity.MovementLog;
@@ -14,6 +17,7 @@ import ua.edu.viti.military.dto.MovementLogDto;
 import ua.edu.viti.military.repository.MovementLogRepository;
 import ua.edu.viti.military.repository.MilitaryUnitRepository;
 import ua.edu.viti.military.repository.PersonnelRepository;
+import ua.edu.viti.military.service.metrics.MetricsService;
 
 import java.time.LocalDateTime;
 import java.time.temporal.TemporalAdjusters;
@@ -35,6 +39,8 @@ public class MovementLogService {
     private final PersonnelRepository personnelRepository;
     private final MilitaryUnitRepository militaryUnitRepository;
     private final MovementLogMapper movementLogMapper;
+    private final ApplicationEventPublisher eventPublisher;
+    private final MetricsService metricsService;
 
     /**
      * Отримати всі записи про переміщення
@@ -148,7 +154,7 @@ public class MovementLogService {
     /**
      * Зареєструвати переміщення (назначення на посаду)
      */
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public MovementLogDto recordAssignment(
         Long personnelId,
         Long toUnitId,
@@ -178,13 +184,21 @@ public class MovementLogService {
             .build();
 
         MovementLog saved = movementLogRepository.save(movement);
+        metricsService.incrementMovements();
+        eventPublisher.publishEvent(new PersonnelMovedEvent(
+            this, 
+            personnel, 
+            null, 
+            toUnit, 
+            createdBy
+        ));
         return movementLogMapper.toDto(saved);
     }
 
     /**
      * Зареєструвати передислокацію (переведення між підрозділами)
      */
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public MovementLogDto recordTransfer(
         Long personnelId,
         Long fromUnitId,
@@ -221,13 +235,21 @@ public class MovementLogService {
             .build();
 
         MovementLog saved = movementLogRepository.save(movement);
+        metricsService.incrementMovements();
+        eventPublisher.publishEvent(new PersonnelMovedEvent(
+            this, 
+            personnel, 
+            fromUnit, 
+            toUnit, 
+            createdBy
+        ));
         return movementLogMapper.toDto(saved);
     }
 
     /**
      * Зареєструвати просування по службі (промоцію)
      */
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public MovementLogDto recordPromotion(
         Long personnelId,
         String reason,
@@ -251,13 +273,21 @@ public class MovementLogService {
             .build();
 
         MovementLog saved = movementLogRepository.save(movement);
+        metricsService.incrementMovements();
+        eventPublisher.publishEvent(new PersonnelMovedEvent(
+            this, 
+            personnel, 
+            personnel.getMilitaryUnit(), 
+            personnel.getMilitaryUnit(), 
+            createdBy
+        ));
         return movementLogMapper.toDto(saved);
     }
 
     /**
      * Зареєструвати звільнення зі служби
      */
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public MovementLogDto recordDischarge(
         Long personnelId,
         String reason,
@@ -281,6 +311,14 @@ public class MovementLogService {
             .build();
 
         MovementLog saved = movementLogRepository.save(movement);
+        metricsService.incrementMovements();
+        eventPublisher.publishEvent(new PersonnelMovedEvent(
+            this, 
+            personnel, 
+            personnel.getMilitaryUnit(), 
+            null, 
+            createdBy
+        ));
         return movementLogMapper.toDto(saved);
     }
 

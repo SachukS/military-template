@@ -7,8 +7,11 @@ import ua.edu.viti.military.model.entity.MilitaryUnit;
 import ua.edu.viti.military.model.entity.UnitType;
 import ua.edu.viti.military.repository.MilitaryUnitRepository;
 import ua.edu.viti.military.repository.UnitTypeRepository;
+import ua.edu.viti.military.service.metrics.MetricsService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,10 +29,12 @@ public class MilitaryUnitService {
     private final MilitaryUnitRepository militaryUnitRepository;
     private final UnitTypeRepository unitTypeRepository;
     private final MilitaryUnitMapper militaryUnitMapper;
+    private final MetricsService metricsService;
 
     /**
      * Get all military units.
      */
+    @Cacheable("militaryUnits")
     public List<MilitaryUnitDto> getAll() {
         return militaryUnitRepository.findAll().stream()
                 .map(militaryUnitMapper::toDto)
@@ -39,6 +44,7 @@ public class MilitaryUnitService {
     /**
      * Get military unit by ID.
      */
+    @Cacheable(value = "militaryUnit", key = "#id")
     public MilitaryUnitDto getById(Long id) {
         MilitaryUnit unit = militaryUnitRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Military unit with ID " + id + " not found"));
@@ -60,6 +66,7 @@ public class MilitaryUnitService {
     /**
      * Create a new military unit.
      */
+    @CacheEvict(value = {"militaryUnits", "militaryUnit"}, allEntries = true)
     public MilitaryUnitDto create(MilitaryUnitDto dto) {
         UnitType unitType = unitTypeRepository.findById(dto.getUnitTypeId())
                 .orElseThrow(() -> new ResourceNotFoundException("Unit type with ID " + dto.getUnitTypeId() + " not found"));
@@ -73,6 +80,7 @@ public class MilitaryUnitService {
         unit.setCurrentStrength(0);
 
         MilitaryUnit saved = militaryUnitRepository.save(unit);
+        metricsService.incrementPersonnelOperations("CREATE_UNIT");
         log.info("Created new military unit: {} of type {}", saved.getName(), unitType.getName());
         return militaryUnitMapper.toDto(saved);
     }
@@ -80,6 +88,7 @@ public class MilitaryUnitService {
     /**
      * Update existing military unit.
      */
+    @CacheEvict(value = {"militaryUnits", "militaryUnit"}, allEntries = true)
     public MilitaryUnitDto update(Long id, MilitaryUnitDto dto) {
         MilitaryUnit unit = militaryUnitRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Military unit with ID " + id + " not found"));
@@ -104,6 +113,7 @@ public class MilitaryUnitService {
         }
 
         MilitaryUnit updated = militaryUnitRepository.save(unit);
+        metricsService.incrementPersonnelOperations("UPDATE_UNIT");
         log.info("Updated military unit: {}", updated.getName());
         return militaryUnitMapper.toDto(updated);
     }
@@ -111,11 +121,13 @@ public class MilitaryUnitService {
     /**
      * Delete military unit by ID.
      */
+    @CacheEvict(value = {"militaryUnits", "militaryUnit"}, allEntries = true)
     public void delete(Long id) {
         MilitaryUnit unit = militaryUnitRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Military unit with ID " + id + " not found"));
 
         militaryUnitRepository.deleteById(id);
+        metricsService.incrementPersonnelOperations("DELETE_UNIT");
         log.info("Deleted military unit with ID: {}", id);
     }
 

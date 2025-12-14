@@ -2,6 +2,7 @@ package ua.edu.viti.military.model.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import ua.edu.viti.military.model.enums.RoleName;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -20,8 +21,9 @@ public class Role {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "name", nullable = false, unique = true, length = 50)
-    private String name; // ROLE_ADMIN, ROLE_USER, ROLE_OFFICER, etc.
+    private RoleName name;
 
     @Column(name = "description", length = 255)
     private String description;

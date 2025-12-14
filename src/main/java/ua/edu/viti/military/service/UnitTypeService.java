@@ -8,6 +8,8 @@ import ua.edu.viti.military.model.entity.UnitType;
 import ua.edu.viti.military.repository.UnitTypeRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,6 +30,7 @@ public class UnitTypeService {
     /**
      * Get all unit types.
      */
+    @Cacheable(value = "unitTypes")
     public List<UnitTypeDto> getAll() {
         return unitTypeRepository.findAll().stream()
                 .map(unitTypeMapper::toDto)
@@ -37,6 +40,7 @@ public class UnitTypeService {
     /**
      * Get unit type by ID.
      */
+    @Cacheable(value = "unitType", key = "#id")
     public UnitTypeDto getById(Long id) {
         UnitType unitType = unitTypeRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Unit type with ID " + id + " not found"));
@@ -55,6 +59,7 @@ public class UnitTypeService {
     /**
      * Create a new unit type.
      */
+    @CacheEvict(value = "unitTypes", allEntries = true)
     public UnitTypeDto create(UnitTypeDto dto) {
         unitTypeRepository.findByCode(dto.getCode())
                 .ifPresent(u -> {
@@ -70,6 +75,7 @@ public class UnitTypeService {
     /**
      * Update existing unit type.
      */
+    @CacheEvict(value = {"unitTypes", "unitType"}, allEntries = true)
     public UnitTypeDto update(Long id, UnitTypeDto dto) {
         UnitType unitType = unitTypeRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Unit type with ID " + id + " not found"));
@@ -106,6 +112,7 @@ public class UnitTypeService {
     /**
      * Delete unit type by ID.
      */
+    @CacheEvict(value = {"unitTypes", "unitType"}, allEntries = true)
     public void delete(Long id) {
         UnitType unitType = unitTypeRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Unit type with ID " + id + " not found"));

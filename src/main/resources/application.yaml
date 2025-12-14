@@ -37,6 +37,19 @@ spring:
     enabled: true
     drop-first: false
 
+  # Redis Configuration
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 60000ms
+      jedis:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
   # Jackson Configuration
   jackson:
     serialization:
@@ -68,6 +81,20 @@ server:
     include-message: always
     include-binding-errors: always
 
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+  endpoint:
+    health:
+      show-details: always
+
 # Swagger/OpenAPI Configuration
 springdoc:
   swagger-ui:
@@ -77,4 +104,4 @@ springdoc:
     tags-sorter: alpha
   api-docs:
     path: /v3/api-docs
-  show-actuator: false
+  show-actuator: true

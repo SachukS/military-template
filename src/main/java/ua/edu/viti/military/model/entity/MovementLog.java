@@ -33,6 +33,13 @@ public class MovementLog {
     private Long id;
 
     /**
+     * Version для Optimistic Locking
+     */
+    @Version
+    @Column(name = "version")
+    private Long version;
+
+    /**
      * Військовослужбовець, який переміщується
      */
     @ManyToOne(fetch = FetchType.LAZY)
