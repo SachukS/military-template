@@ -1,0 +1,15 @@
+﻿<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+    <changeSet id="002-create-warehouses" author="vadmen">
+        <createTable tableName="warehouses">
+            <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true" nullable="false"/></column>
+            <column name="name" type="VARCHAR(100)"><constraints nullable="false" unique="true"/></column>
+            <column name="code" type="VARCHAR(20)"><constraints nullable="false" unique="true"/></column>
+            <column name="address" type="VARCHAR(200)"/>
+            <column name="capacity" type="INTEGER"/>
+            <column name="current_occupancy" type="INTEGER" defaultValueNumeric="0"/>
+            <column name="has_refrigeration" type="BOOLEAN" defaultValueBoolean="false"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" type="TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

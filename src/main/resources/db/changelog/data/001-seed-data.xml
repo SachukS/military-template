@@ -1,0 +1,23 @@
+﻿<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+    <changeSet id="seed-data-001" author="vadmen">
+        <insert tableName="roles"><column name="name" value="ROLE_ADMIN"/><column name="description" value="Admin"/></insert>
+        <insert tableName="roles"><column name="name" value="ROLE_OPERATOR"/><column name="description" value="Operator"/></insert>
+        <insert tableName="roles"><column name="name" value="ROLE_VIEWER"/><column name="description" value="Viewer"/></insert>
+        
+        <insert tableName="users">
+            <column name="username" value="admin"/>
+            <column name="email" value="admin@viti.edu.ua"/>
+            <column name="password" value="$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"/>
+            <column name="full_name" value="System Administrator"/>
+            <column name="enabled" valueBoolean="true"/>
+        </insert>
+        
+        <sql>INSERT INTO user_roles (user_id, role_id) SELECT u.id, r.id FROM users u, roles r WHERE u.username='admin' AND r.name='ROLE_ADMIN'</sql>
+        
+        <insert tableName="supply_categories">
+            <column name="name" value="Амуніція"/>
+            <column name="code" value="CAT-AMMO"/>
+            <column name="requires_cold_storage" valueBoolean="false"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>
