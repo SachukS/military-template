@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.26.xsd">
+
+    <changeSet id="020" author="warehouse-team" context="prod">
+        <comment>Seed users and roles data</comment>
+
+        <!-- Insert roles -->
+        <insert tableName="roles">
+            <column name="name" value="ROLE_ADMIN"/>
+            <column name="description" value="Administrator role with full access"/>
+        </insert>
+        <insert tableName="roles">
+            <column name="name" value="ROLE_OPERATOR"/>
+            <column name="description" value="Operator role for managing vehicles and drivers"/>
+        </insert>
+        <insert tableName="roles">
+            <column name="name" value="ROLE_VIEWER"/>
+            <column name="description" value="Viewer role with read-only access"/>
+        </insert>
+
+        <!-- Insert users -->
+        <!-- Password: admin123 (bcrypt encoded: $2a$10$7y7Ggg.9GqKs5VlLMb6/5OhVLrSLVOJU5UYZ7KqgJZa3VJZz6nkQ6) -->
+        <insert tableName="users">
+            <column name="username" value="admin"/>
+            <column name="password" value="$2a$10$7y7Ggg.9GqKs5VlLMb6/5OhVLrSLVOJU5UYZ7KqgJZa3VJZz6nkQ6"/>
+            <column name="email" value="admin@warehouse.mil"/>
+            <column name="full_name" value="Адміністратор Системи"/>
+            <column name="military_rank" value="Полковник"/>
+            <column name="is_active" value="true"/>
+        </insert>
+
+        <!-- Password: operator123 (bcrypt encoded: $2a$10$Bv1KXD7G8RqRqNk9L5xHB.xbI0wJ7g8N3K9qS4pL5D3zR1Z2r7Hee) -->
+        <insert tableName="users">
+            <column name="username" value="operator"/>
+            <column name="password" value="$2a$10$Bv1KXD7G8RqRqNk9L5xHB.xbI0wJ7g8N3K9qS4pL5D3zR1Z2r7Hee"/>
+            <column name="email" value="operator@warehouse.mil"/>
+            <column name="full_name" value="Оператор Логістики"/>
+            <column name="military_rank" value="Сержант"/>
+            <column name="is_active" value="true"/>
+        </insert>
+
+        <!-- Password: viewer123 (bcrypt encoded: $2a$10$kL9mX2Q5P6rS7t8U9vW0X.bC1dE2fG3hI4jK5lM6nO7pQ8rS9tUee) -->
+        <insert tableName="users">
+            <column name="username" value="viewer"/>
+            <column name="password" value="$2a$10$kL9mX2Q5P6rS7t8U9vW0X.bC1dE2fG3hI4jK5lM6nO7pQ8rS9tUee"/>
+            <column name="email" value="viewer@warehouse.mil"/>
+            <column name="full_name" value="Глядач Системи"/>
+            <column name="military_rank" value="Старший прапорщик"/>
+            <column name="is_active" value="true"/>
+        </insert>
+
+        <!-- Assign roles to users -->
+        <!-- Admin gets ADMIN role -->
+        <insert tableName="user_roles">
+            <column name="user_id" value="1"/>
+            <column name="role_id" value="1"/>
+        </insert>
+
+        <!-- Operator gets OPERATOR role -->
+        <insert tableName="user_roles">
+            <column name="user_id" value="2"/>
+            <column name="role_id" value="2"/>
+        </insert>
+
+        <!-- Viewer gets VIEWER role -->
+        <insert tableName="user_roles">
+            <column name="user_id" value="3"/>
+            <column name="role_id" value="3"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

@@ -89,10 +89,7 @@ public class DriverController {
             )
     })
     public ResponseEntity<DriverResponseDTO> getById(
-            @Parameter(description = "ID водія", required = true, example = "1")
             @PathVariable Long id) {
-
-        log.info("REST request to get driver by ID: {}", id);
         DriverResponseDTO driver = driverService.getById(id);
         return ResponseEntity.ok(driver);
     }

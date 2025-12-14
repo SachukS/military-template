@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.26.xsd">
+
+    <changeSet id="010" author="warehouse-team" context="prod">
+        <comment>Seed vehicle categories data</comment>
+        <insert tableName="vehicle_categories">
+            <column name="name" value="Вантажівка"/>
+            <column name="code" value="TRUCK"/>
+            <column name="max_capacity_kg" value="5000"/>
+            <column name="requires_special_license" value="true"/>
+        </insert>
+        <insert tableName="vehicle_categories">
+            <column name="name" value="Легковий автомобіль"/>
+            <column name="code" value="CAR"/>
+            <column name="max_capacity_kg" value="500"/>
+            <column name="requires_special_license" value="false"/>
+        </insert>
+        <insert tableName="vehicle_categories">
+            <column name="name" value="Мікроавтобус"/>
+            <column name="code" value="MINIBUS"/>
+            <column name="max_capacity_kg" value="2000"/>
+            <column name="requires_special_license" value="false"/>
+        </insert>
+        <insert tableName="vehicle_categories">
+            <column name="name" value="Спеціалізований транспорт"/>
+            <column name="code" value="SPECIALIZED"/>
+            <column name="max_capacity_kg" value="8000"/>
+            <column name="requires_special_license" value="true"/>
+        </insert>
+        <insert tableName="vehicle_categories">
+            <column name="name" value="Мотоцикл"/>
+            <column name="code" value="MOTORCYCLE"/>
+            <column name="max_capacity_kg" value="200"/>
+            <column name="requires_special_license" value="true"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>
