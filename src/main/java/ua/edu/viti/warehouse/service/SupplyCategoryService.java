@@ -45,7 +45,7 @@ public class SupplyCategoryService {
 
         return toResponseDTO(saved);
     }
-
+    @SuppressWarnings("null")
     public SupplyCategoryResponseDTO getById(Long id) {
         log.debug("Fetching supply category with ID: {}", id);
 
@@ -67,6 +67,7 @@ public class SupplyCategoryService {
     }
 
     @Transactional
+    @SuppressWarnings("null")
     public SupplyCategoryResponseDTO update(Long id, SupplyCategoryCreateDTO dto) {
         log.info("Updating supply category with ID: {}", id);
 
@@ -93,6 +94,7 @@ public class SupplyCategoryService {
     }
 
     @Transactional
+    @SuppressWarnings("null")
     public void delete(Long id) {
         log.info("Deleting supply category with ID: {}", id);
 

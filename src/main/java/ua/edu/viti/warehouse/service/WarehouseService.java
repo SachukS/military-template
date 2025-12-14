@@ -47,6 +47,7 @@ public class WarehouseService {
         return toResponseDTO(saved);
     }
 
+    @SuppressWarnings("null")
     public WarehouseResponseDTO getById(Long id) {
         log.debug("Fetching warehouse with ID: {}", id);
 
@@ -68,6 +69,7 @@ public class WarehouseService {
     }
 
     @Transactional
+    @SuppressWarnings("null")
     public WarehouseResponseDTO update(Long id, WarehouseUpdateDTO dto) {
         log.info("Updating warehouse with ID: {}", id);
 
@@ -99,6 +101,7 @@ public class WarehouseService {
     }
 
     @Transactional
+    @SuppressWarnings("null")
     public void delete(Long id) {
         log.info("Deleting warehouse with ID: {}", id);
 

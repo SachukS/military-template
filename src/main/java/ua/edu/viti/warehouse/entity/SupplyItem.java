@@ -42,6 +42,10 @@ public class SupplyItem {
     @Column
     private LocalDate expirationDate;
 
+    @Column(nullable = false)
+    private Integer minimumStock = 0;
+
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private HazardClass hazardClass;

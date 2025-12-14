@@ -13,13 +13,37 @@ spring:
   # JPA Configuration
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
     show-sql: true
     properties:
       hibernate:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
     open-in-view: false
+
+  # Redis Configuration
+  redis:
+    host: localhost
+    port: 6379
+    database: 0
+    timeout: 60000ms
+    jedis:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+
+  # Cache Configuration
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000  # 1 hour in milliseconds
+
+  # Liquibase Configuration
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+    drop-first: false
 
 # SpringDoc OpenAPI Configuration
 springdoc:
@@ -44,4 +68,9 @@ server:
   error:
     include-message: always
     include-binding-errors: always
+
+# JWT Configuration
+jwt:
+  secret: MySecretKeyForJWTAuthenticationInWarehouseManagementSystem12345
+  expiration: 86400000  # 24 hours in milliseconds
 

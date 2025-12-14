@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="003-create-warehouses" author="ваше-ім'я">
+        <comment>Створення таблиці складів (локацій)</comment>
+
+        <createTable tableName="warehouses">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="name" type="VARCHAR(100)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <column name="location" type="VARCHAR(255)" remarks="Адреса або координати">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="capacity" type="INT" remarks="Місткість складу"/>
+
+            <column name="type" type="VARCHAR(100)" remarks="Тип складу (речовий, продовольчий, ПММ)"/>
+
+            <column name="is_active" type="BOOLEAN" defaultValueBoolean="true"/>
+
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <rollback>
+            <dropTable tableName="warehouses"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="003-add-warehouse-fk-to-items" author="ваше-ім'я">
+        <comment>Додавання зв'язку supply_items -> warehouses</comment>
+
+        <addForeignKeyConstraint baseTableName="supply_items"
+                                 baseColumnNames="warehouse_id"
+                                 constraintName="fk_supply_items_warehouse"
+                                 referencedTableName="warehouses"
+                                 referencedColumnNames="id"/>
+        <rollback>
+            <dropForeignKeyConstraint baseTableName="supply_items" constraintName="fk_supply_items_warehouse"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

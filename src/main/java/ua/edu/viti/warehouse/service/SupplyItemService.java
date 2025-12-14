@@ -33,6 +33,7 @@ public class SupplyItemService {
     private final WarehouseRepository warehouseRepository;
 
     @Transactional
+    @SuppressWarnings("null")
     public SupplyItemResponseDTO create(SupplyItemCreateDTO dto) {
         log.info("Creating new supply item with batch number: {}", dto.getBatchNumber());
 
@@ -73,6 +74,7 @@ public class SupplyItemService {
         return toResponseDTO(saved);
     }
 
+    @SuppressWarnings("null")
     public SupplyItemResponseDTO getById(Long id) {
         log.debug("Fetching supply item with ID: {}", id);
 
@@ -105,6 +107,7 @@ public class SupplyItemService {
     }
 
     @Transactional
+    @SuppressWarnings("null")
     public SupplyItemResponseDTO update(Long id, SupplyItemUpdateDTO dto) {
         log.info("Updating supply item with ID: {}", id);
 
@@ -143,6 +146,7 @@ public class SupplyItemService {
     }
 
     @Transactional
+    @SuppressWarnings("null")
     public void delete(Long id) {
         log.info("Deleting supply item with ID: {}", id);
 
