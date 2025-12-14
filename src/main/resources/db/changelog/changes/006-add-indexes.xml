@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="006-add-indexes" author="ваше-ім'я">
+        <comment>Додавання індексів для покращення продуктивності</comment>
+
+        <!-- Індекс для пошуку по статусу -->
+        <createIndex indexName="idx_items_status" tableName="supply_items">
+            <column name="status"/>
+        </createIndex>
+
+        <!-- Індекс для пошуку по категорії -->
+        <createIndex indexName="idx_items_category" tableName="supply_items">
+            <column name="category_id"/>
+        </createIndex>
+
+        <!-- Індекс для пошуку по складу -->
+        <createIndex indexName="idx_items_warehouse" tableName="supply_items">
+            <column name="warehouse_id"/>
+        </createIndex>
+
+        <!-- Індекс для пошуку по терміну придатності -->
+        <createIndex indexName="idx_items_expiration" tableName="supply_items">
+            <column name="expiration_date"/>
+        </createIndex>
+
+        <!-- Композитний індекс для частих запитів -->
+        <createIndex indexName="idx_items_status_category" tableName="supply_items">
+            <column name="status"/>
+            <column name="category_id"/>
+        </createIndex>
+
+        <rollback>
+            <dropIndex indexName="idx_items_status" tableName="supply_items"/>
+            <dropIndex indexName="idx_items_category" tableName="supply_items"/>
+            <dropIndex indexName="idx_items_warehouse" tableName="supply_items"/>
+            <dropIndex indexName="idx_items_expiration" tableName="supply_items"/>
+            <dropIndex indexName="idx_items_status_category" tableName="supply_items"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
