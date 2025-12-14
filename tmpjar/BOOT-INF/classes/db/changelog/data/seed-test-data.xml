@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="seed-test-data-001" author="system" context="test, dev">
+        <comment>Наповнення бази тестовими даними</comment>
+
+        <insert tableName="users">
+            <column name="username" value="admin"/>
+            <column name="password" value="{bcrypt}$2a$10$wT.fB.1.1.1.1.1.1.1.1.1.1"/>
+            <column name="full_name" value="System Administrator"/>
+            <column name="rank" value="Major"/>
+            <column name="email" value="admin@army.gov"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <insert tableName="users">
+            <column name="username" value="warehouseman"/>
+            <column name="password" value="{bcrypt}$2a$10$wT.fB.1.1.1.1.1.1.1.1.1.1"/>
+            <column name="full_name" value="Petro Petrenko"/>
+            <column name="rank" value="Sergeant"/>
+            <column name="email" value="petrenko@army.gov"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <insert tableName="user_roles">
+            <column name="user_id" valueComputed="(SELECT id FROM users WHERE username='admin')"/>
+            <column name="role_id" valueComputed="(SELECT id FROM roles WHERE name='ROLE_ADMIN')"/>
+        </insert>
+
+        <insert tableName="user_roles">
+            <column name="user_id" valueComputed="(SELECT id FROM users WHERE username='warehouseman')"/>
+            <column name="role_id" valueComputed="(SELECT id FROM roles WHERE name='ROLE_WAREHOUSEMAN')"/>
+        </insert>
+
+        <insert tableName="warehouses">
+            <column name="name" value="Central Depot Alpha"/>
+            <column name="location" value="Kyiv, Sector 5"/>
+            <column name="capacity" value="10000"/>
+            <column name="type" value="GENERAL"/>
+            <column name="is_active" valueBoolean="true"/>
+        </insert>
+
+        <insert tableName="supply_categories">
+            <column name="name" value="Electronics"/>
+            <column name="code" value="ELEC-001"/>
+            <column name="description" value="Computers, radios, drones"/>
+            <column name="requires_cold_storage" valueBoolean="false"/>
+        </insert>
+
+        <insert tableName="supply_items">
+            <column name="name" value="Radio Set R-123"/>
+            <column name="description" value="Portable military radio"/>
+            <column name="batch_number" value="BATCH-2024-A"/>
+            <column name="quantity" value="50"/>
+            <column name="unit" value="pcs"/>
+            <column name="status" value="AVAILABLE"/>
+            <column name="category_id" valueComputed="(SELECT id FROM supply_categories WHERE code='ELEC-001')"/>
+            <column name="warehouse_id" valueComputed="(SELECT id FROM warehouses WHERE name='Central Depot Alpha')"/>
+        </insert>
+
+    </changeSet>
+
+</databaseChangeLog>
