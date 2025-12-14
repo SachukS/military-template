@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.26.xsd">
+
+    <changeSet id="006" author="warehouse-team">
+        <comment>Add performance indexes</comment>
+
+        <!-- Vehicle Categories Indexes -->
+        <createIndex tableName="vehicle_categories" indexName="idx_category_name">
+            <column name="name"/>
+        </createIndex>
+        <createIndex tableName="vehicle_categories" indexName="idx_category_code">
+            <column name="code"/>
+        </createIndex>
+
+        <!-- Vehicles Indexes -->
+        <createIndex tableName="vehicles" indexName="idx_vehicle_registration">
+            <column name="registration_number"/>
+        </createIndex>
+        <createIndex tableName="vehicles" indexName="idx_vehicle_status">
+            <column name="status"/>
+        </createIndex>
+        <createIndex tableName="vehicles" indexName="idx_vehicle_category">
+            <column name="category_id"/>
+        </createIndex>
+        <createIndex tableName="vehicles" indexName="idx_vehicle_maintenance_date">
+            <column name="next_maintenance_date"/>
+        </createIndex>
+
+        <!-- Drivers Indexes -->
+        <createIndex tableName="drivers" indexName="idx_driver_license_expiry">
+            <column name="license_expiry_date"/>
+        </createIndex>
+        <createIndex tableName="drivers" indexName="idx_driver_active">
+            <column name="is_active"/>
+        </createIndex>
+        <createIndex tableName="drivers" indexName="idx_driver_license_number">
+            <column name="license_number"/>
+        </createIndex>
+
+        <!-- Vehicle Movements Indexes -->
+        <createIndex tableName="vehicle_movements" indexName="idx_movement_vehicle">
+            <column name="vehicle_id"/>
+        </createIndex>
+        <createIndex tableName="vehicle_movements" indexName="idx_movement_driver">
+            <column name="driver_id"/>
+        </createIndex>
+        <createIndex tableName="vehicle_movements" indexName="idx_movement_status">
+            <column name="status"/>
+        </createIndex>
+        <createIndex tableName="vehicle_movements" indexName="idx_movement_date">
+            <column name="performed_at"/>
+        </createIndex>
+
+        <!-- Users/Roles Indexes -->
+        <createIndex tableName="users" indexName="idx_user_username">
+            <column name="username"/>
+        </createIndex>
+        <createIndex tableName="users" indexName="idx_user_active">
+            <column name="is_active"/>
+        </createIndex>
+        <createIndex tableName="roles" indexName="idx_role_name">
+            <column name="name"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>
