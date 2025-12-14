@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="002-create-military-units" author="military-dev">
+        <comment>Створення таблиці військових підрозділів</comment>
+
+        <createTable tableName="military_units">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="name" type="VARCHAR(150)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <column name="code" type="VARCHAR(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+
+            <column name="location" type="VARCHAR(200)"/>
+
+            <column name="strength" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="current_strength" type="INTEGER">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="formation_date" type="DATE"/>
+
+            <column name="unit_type_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_military_units_unit_types"
+                             references="unit_types(id)"/>
+            </column>
+
+            <column name="parent_unit_id" type="BIGINT">
+                <constraints foreignKeyName="fk_military_units_parent_unit"
+                             references="military_units(id)"/>
+            </column>
+
+            <column name="commander_id" type="BIGINT">
+                <constraints foreignKeyName="fk_military_units_commander"
+                             references="personnel(id)"/>
+            </column>
+
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Додання зв'язків (FK) після створення обох таблиць -->
+        <addForeignKeyConstraint 
+            baseTableName="personnel" 
+            baseColumnNames="military_unit_id"
+            constraintName="fk_personnel_military_units"
+            referencedTableName="military_units"
+            referencedColumnNames="id"/>
+
+        <rollback>
+            <dropTable tableName="military_units"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

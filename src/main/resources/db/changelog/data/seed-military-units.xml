@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="seed-military-units" author="military-dev">
+        <comment>Завантаження тестових військових підрозділів</comment>
+
+        <!-- Полк -->
+        <insert tableName="military_units">
+            <column name="name" value="1-й механізований полк"/>
+            <column name="code" value="MZ-POL-001"/>
+            <column name="location" value="Київ"/>
+            <column name="strength" value="2000"/>
+            <column name="current_strength" value="1950"/>
+            <column name="formation_date" value="2015-06-15"/>
+            <column name="unit_type_id" value="3"/>
+        </insert>
+
+        <!-- Батальйон під полком -->
+        <insert tableName="military_units">
+            <column name="name" value="1-й механізований батальйон"/>
+            <column name="code" value="MZ-BAT-001"/>
+            <column name="location" value="Київ"/>
+            <column name="strength" value="600"/>
+            <column name="current_strength" value="580"/>
+            <column name="formation_date" value="2015-07-01"/>
+            <column name="unit_type_id" value="2"/>
+            <column name="parent_unit_id" value="1"/>
+        </insert>
+
+        <!-- Батальйон 2 -->
+        <insert tableName="military_units">
+            <column name="name" value="2-й механізований батальйон"/>
+            <column name="code" value="MZ-BAT-002"/>
+            <column name="location" value="Київ"/>
+            <column name="strength" value="600"/>
+            <column name="current_strength" value="590"/>
+            <column name="formation_date" value="2015-08-01"/>
+            <column name="unit_type_id" value="2"/>
+            <column name="parent_unit_id" value="1"/>
+        </insert>
+
+        <!-- Рота під батальйоном -->
+        <insert tableName="military_units">
+            <column name="name" value="1-а рота 1-го батальйону"/>
+            <column name="code" value="ROT-1-1"/>
+            <column name="location" value="Київ"/>
+            <column name="strength" value="100"/>
+            <column name="current_strength" value="95"/>
+            <column name="formation_date" value="2015-08-15"/>
+            <column name="unit_type_id" value="1"/>
+            <column name="parent_unit_id" value="2"/>
+        </insert>
+
+        <insert tableName="military_units">
+            <column name="name" value="2-а рота 1-го батальйону"/>
+            <column name="code" value="ROT-1-2"/>
+            <column name="location" value="Київ"/>
+            <column name="strength" value="100"/>
+            <column name="current_strength" value="98"/>
+            <column name="formation_date" value="2015-08-15"/>
+            <column name="unit_type_id" value="1"/>
+            <column name="parent_unit_id" value="2"/>
+        </insert>
+
+    </changeSet>
+
+</databaseChangeLog>

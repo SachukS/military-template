@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="004-create-movement-log" author="military-dev">
+        <comment>Створення таблиці логування переміщень персоналу (Audit Trail)</comment>
+
+        <createTable tableName="movement_log">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="personnel_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_movement_log_personnel"
+                             references="personnel(id)"/>
+            </column>
+
+            <column name="from_unit_id" type="BIGINT">
+                <constraints foreignKeyName="fk_movement_log_from_unit"
+                             references="military_units(id)"/>
+            </column>
+
+            <column name="to_unit_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_movement_log_to_unit"
+                             references="military_units(id)"/>
+            </column>
+
+            <column name="movement_date" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="movement_type" type="VARCHAR(50)">
+                <constraints nullable="false" checkConstraint="movement_type IN ('ASSIGNMENT','TRANSFER','PROMOTION','DISCHARGE')"/>
+            </column>
+
+            <column name="reason" type="VARCHAR(500)"/>
+
+            <column name="created_by" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- Індекси для оптимізації пошуку -->
+        <createIndex indexName="idx_movement_log_personnel" tableName="movement_log">
+            <column name="personnel_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_movement_log_from_unit" tableName="movement_log">
+            <column name="from_unit_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_movement_log_to_unit" tableName="movement_log">
+            <column name="to_unit_id"/>
+        </createIndex>
+
+        <createIndex indexName="idx_movement_log_date" tableName="movement_log">
+            <column name="movement_date"/>
+        </createIndex>
+
+        <rollback>
+            <dropTable tableName="movement_log"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

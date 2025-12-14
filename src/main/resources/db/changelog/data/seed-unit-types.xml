@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="seed-unit-types" author="military-dev">
+        <comment>Завантаження тестових типів військових підрозділів</comment>
+
+        <insert tableName="unit_types">
+            <column name="name" value="Рота"/>
+            <column name="code" value="ROT"/>
+            <column name="description" value="Військовий підрозділ, що складається з трьох взводів"/>
+            <column name="hierarchy" value="3"/>
+            <column name="typical_size" value="100"/>
+        </insert>
+
+        <insert tableName="unit_types">
+            <column name="name" value="Батальйон"/>
+            <column name="code" value="BAT"/>
+            <column name="description" value="Військовий підрозділ, що складається з кількох рот"/>
+            <column name="hierarchy" value="2"/>
+            <column name="typical_size" value="600"/>
+        </insert>
+
+        <insert tableName="unit_types">
+            <column name="name" value="Полк"/>
+            <column name="code" value="POL"/>
+            <column name="description" value="Найменша тактична одиниця"/>
+            <column name="hierarchy" value="1"/>
+            <column name="typical_size" value="2000"/>
+        </insert>
+
+        <insert tableName="unit_types">
+            <column name="name" value="Взвод"/>
+            <column name="code" value="VZV"/>
+            <column name="description" value="Найменша організаційна одиниця в роті"/>
+            <column name="hierarchy" value="4"/>
+            <column name="typical_size" value="35"/>
+        </insert>
+
+    </changeSet>
+
+</databaseChangeLog>
