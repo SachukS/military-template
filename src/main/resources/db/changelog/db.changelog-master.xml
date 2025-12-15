@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!-- 1. Користувачі та ролі (для JWT) -->
+    <include file="db/changelog/changes/001-create-users-roles.xml"/>
+
+    <!-- 2. Основні таблиці (Variant C - Персонал) -->
+    <include file="db/changelog/changes/002-create-unit-types.xml"/>
+    <include file="db/changelog/changes/003-create-military-units.xml"/>
+    <include file="db/changelog/changes/004-create-personnel.xml"/>
+    
+    <!-- 3. MovementLog для аудиту -->
+    <include file="db/changelog/changes/005-create-movement-log.xml"/>
+    
+    <!-- 4. Індекси для оптимізації -->
+    <include file="db/changelog/changes/006-add-indexes.xml"/>
+    
+    <!-- 5. Seed data -->
+    <include file="db/changelog/data/seed-data.xml"/>
+
+</databaseChangeLog>

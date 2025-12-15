@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="004-create-personnel" author="student">
+        <comment>Створення таблиці особового складу (військовослужбовців)</comment>
+        
+        <createTable tableName="personnel">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            
+            <column name="military_id" type="VARCHAR(20)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            
+            <column name="first_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            
+            <column name="last_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            
+            <column name="patronymic" type="VARCHAR(100)"/>
+            
+            <column name="email" type="VARCHAR(100)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            
+            <column name="phone" type="VARCHAR(20)"/>
+            
+            <column name="date_of_birth" type="DATE"/>
+            
+            <column name="gender" type="VARCHAR(10)"/>
+            
+            <column name="rank" type="VARCHAR(50)">
+                <constraints nullable="false"/>
+            </column>
+            
+            <column name="specialization" type="VARCHAR(255)"/>
+            
+            <column name="unit_id" type="BIGINT">
+                <constraints foreignKeyName="fk_personnel_unit" references="military_units(id)"/>
+            </column>
+            
+            <column name="contract_start_date" type="DATE"/>
+            
+            <column name="contract_end_date" type="DATE"/>
+            
+            <column name="security_clearance" type="VARCHAR(50)"/>
+            
+            <column name="medical_category" type="VARCHAR(50)"/>
+            
+            <column name="status" type="VARCHAR(50)" defaultValue="ACTIVE">
+                <constraints nullable="false"/>
+            </column>
+            
+            <column name="version" type="BIGINT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        
+        <createIndex indexName="idx_personnel_military_id" tableName="personnel">
+            <column name="military_id"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_personnel_email" tableName="personnel">
+            <column name="email"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_personnel_unit" tableName="personnel">
+            <column name="unit_id"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_personnel_rank" tableName="personnel">
+            <column name="rank"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_personnel_status" tableName="personnel">
+            <column name="status"/>
+        </createIndex>
+        
+        <rollback>
+            <dropTable tableName="personnel"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,7 +1,7 @@
 # Spring Application Configuration
 spring:
   application:
-    name: military-api
+    name: military-personnel-api
 
   # Database Configuration
   datasource:
@@ -9,3 +9,64 @@ spring:
     username: military_user
     password: military_pass
     driver-class-name: org.postgresql.Driver
+
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: create-drop  # Для тестування - перестворює БД при запуску
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+
+  # Liquibase Configuration
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: false
+
+  # Redis Cache Configuration
+  cache:
+    type: redis
+    redis:
+      time-to-live: 600000  # 10 хвилин
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  # Jackson Configuration
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+# SpringDoc OpenAPI Configuration
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+# Logging Configuration
+logging:
+  level:
+    ua.edu.viti.military: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:your-super-secret-key-change-in-production-at-least-32-chars}
+  expiration: 86400000  # 24 hours
+
+# Server Configuration
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always

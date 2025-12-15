@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="007-seed-roles" author="student">
+        <comment>Вставлення базових ролей</comment>
+        
+        <insert tableName="roles">
+            <column name="id" value="1"/>
+            <column name="name" value="ROLE_ADMIN"/>
+            <column name="description" value="Адміністратор системи"/>
+        </insert>
+        
+        <insert tableName="roles">
+            <column name="id" value="2"/>
+            <column name="name" value="ROLE_COMMANDER"/>
+            <column name="description" value="Командир підрозділу"/>
+        </insert>
+        
+        <insert tableName="roles">
+            <column name="id" value="3"/>
+            <column name="name" value="ROLE_HR"/>
+            <column name="description" value="Фахівець з кадрів"/>
+        </insert>
+        
+        <insert tableName="roles">
+            <column name="id" value="4"/>
+            <column name="name" value="ROLE_USER"/>
+            <column name="description" value="Звичайний користувач"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="007-seed-unit-types" author="student">
+        <comment>Вставлення типів підрозділів</comment>
+        
+        <insert tableName="unit_types">
+            <column name="id" value="1"/>
+            <column name="name" value="Полк"/>
+            <column name="description" value="Військовий полк"/>
+        </insert>
+        
+        <insert tableName="unit_types">
+            <column name="id" value="2"/>
+            <column name="name" value="Батальйон"/>
+            <column name="description" value="Військовий батальйон"/>
+        </insert>
+        
+        <insert tableName="unit_types">
+            <column name="id" value="3"/>
+            <column name="name" value="Рота"/>
+            <column name="description" value="Військова рота"/>
+        </insert>
+        
+        <insert tableName="unit_types">
+            <column name="id" value="4"/>
+            <column name="name" value="Взвод"/>
+            <column name="description" value="Військовий взвод"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="007-seed-military-units" author="student">
+        <comment>Вставлення базових військових підрозділів</comment>
+        
+        <insert tableName="military_units">
+            <column name="id" value="1"/>
+            <column name="code" value="REGT-001"/>
+            <column name="name" value="1-й Полк ВІТІ"/>
+            <column name="unit_type_id" value="1"/>
+            <column name="location" value="Київ"/>
+            <column name="personnel_count" value="0"/>
+        </insert>
+        
+        <insert tableName="military_units">
+            <column name="id" value="2"/>
+            <column name="code" value="BATL-001"/>
+            <column name="name" value="1-й Батальйон"/>
+            <column name="parent_id" value="1"/>
+            <column name="unit_type_id" value="2"/>
+            <column name="location" value="Київ"/>
+            <column name="personnel_count" value="0"/>
+        </insert>
+        
+        <insert tableName="military_units">
+            <column name="id" value="3"/>
+            <column name="code" value="CMPN-001"/>
+            <column name="name" value="1-а Рота"/>
+            <column name="parent_id" value="2"/>
+            <column name="unit_type_id" value="3"/>
+            <column name="location" value="Київ"/>
+            <column name="personnel_count" value="0"/>
+        </insert>
+    </changeSet>
+
+</databaseChangeLog>

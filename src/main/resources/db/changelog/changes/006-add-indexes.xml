@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="006-add-indexes" author="student">
+        <comment>Додавання додаткових індексів для оптимізації запитів</comment>
+        
+        <!-- Індекси для пошуку по прізвищу -->
+        <createIndex indexName="idx_personnel_last_name" tableName="personnel">
+            <column name="last_name"/>
+        </createIndex>
+        
+        <!-- Індекси для пошуку за датою контракту -->
+        <createIndex indexName="idx_personnel_contract_dates" tableName="personnel">
+            <column name="contract_start_date"/>
+            <column name="contract_end_date"/>
+        </createIndex>
+        
+        <!-- Індекси для пошуку за чином -->
+        <createIndex indexName="idx_personnel_rank_unit" tableName="personnel">
+            <column name="rank"/>
+            <column name="unit_id"/>
+        </createIndex>
+        
+        <!-- Індекси для пошуку за статусом та підрозділом -->
+        <createIndex indexName="idx_personnel_status_unit" tableName="personnel">
+            <column name="status"/>
+            <column name="unit_id"/>
+        </createIndex>
+        
+        <!-- Індекси для аудиту -->
+        <createIndex indexName="idx_movement_personnel_date" tableName="movement_log">
+            <column name="personnel_id"/>
+            <column name="operation_date"/>
+        </createIndex>
+        
+        <!-- Індекси для ієрархії підрозділів -->
+        <createIndex indexName="idx_units_parent_type" tableName="military_units">
+            <column name="parent_id"/>
+            <column name="unit_type_id"/>
+        </createIndex>
+        
+        <rollback>
+            <dropIndex indexName="idx_personnel_last_name" tableName="personnel"/>
+            <dropIndex indexName="idx_personnel_contract_dates" tableName="personnel"/>
+            <dropIndex indexName="idx_personnel_rank_unit" tableName="personnel"/>
+            <dropIndex indexName="idx_personnel_status_unit" tableName="personnel"/>
+            <dropIndex indexName="idx_movement_personnel_date" tableName="movement_log"/>
+            <dropIndex indexName="idx_units_parent_type" tableName="military_units"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

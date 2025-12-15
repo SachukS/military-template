@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="003-create-military-units" author="student">
+        <comment>Створення таблиці військових підрозділів з ієрархією</comment>
+        
+        <createTable tableName="military_units">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            
+            <column name="code" type="VARCHAR(20)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            
+            <column name="name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            
+            <column name="commander_id" type="BIGINT"/>
+            
+            <column name="parent_id" type="BIGINT"/>
+            
+            <column name="unit_type_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_units_type" references="unit_types(id)"/>
+            </column>
+            
+            <column name="location" type="VARCHAR(255)"/>
+            
+            <column name="personnel_count" type="INTEGER" defaultValueNumeric="0"/>
+            
+            <column name="version" type="BIGINT" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+            
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+            
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        
+        <!-- Self-referencing foreign key для ієрархії -->
+        <addForeignKeyConstraint baseTableName="military_units" baseColumnNames="parent_id"
+                                 constraintName="fk_units_parent"
+                                 referencedTableName="military_units" referencedColumnNames="id"/>
+        
+        <createIndex indexName="idx_units_code" tableName="military_units">
+            <column name="code"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_units_type" tableName="military_units">
+            <column name="unit_type_id"/>
+        </createIndex>
+        
+        <createIndex indexName="idx_units_parent" tableName="military_units">
+            <column name="parent_id"/>
+        </createIndex>
+        
+        <rollback>
+            <dropTable tableName="military_units"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
