@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="006-add-indexes-1" author="script">
+        <comment>Add index idx_personnel_unit</comment>
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="idx_personnel_unit" tableName="personnel"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_personnel_unit" tableName="personnel">
+            <column name="unit_id"/>
+        </createIndex>
+        <rollback>
+            <dropIndex indexName="idx_personnel_unit" tableName="personnel"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="006-add-indexes-2" author="script">
+        <comment>Add index idx_personnel_rank</comment>
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="idx_personnel_rank" tableName="personnel"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_personnel_rank" tableName="personnel">
+            <column name="rank_id"/>
+        </createIndex>
+        <rollback>
+            <dropIndex indexName="idx_personnel_rank" tableName="personnel"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="006-add-indexes-3" author="script">
+        <comment>Add index idx_units_unittype</comment>
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="idx_units_unittype" tableName="military_units"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_units_unittype" tableName="military_units">
+            <column name="unit_type_id"/>
+        </createIndex>
+        <rollback>
+            <dropIndex indexName="idx_units_unittype" tableName="military_units"/>
+        </rollback>
+    </changeSet>
+
+    <changeSet id="006-add-indexes-4" author="script">
+        <comment>Add index idx_movement_entity</comment>
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <indexExists indexName="idx_movement_entity" tableName="movement_log"/>
+            </not>
+        </preConditions>
+        <createIndex indexName="idx_movement_entity" tableName="movement_log">
+            <column name="entity_type"/>
+            <column name="entity_id"/>
+        </createIndex>
+        <rollback>
+            <dropIndex indexName="idx_movement_entity" tableName="movement_log"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

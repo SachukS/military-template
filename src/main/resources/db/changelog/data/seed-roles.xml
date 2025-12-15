@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="seed-001-roles" author="script" context="dev">
+        <comment>Insert default roles</comment>
+
+        <insert tableName="roles">
+            <column name="name" value="ROLE_ADMIN"/>
+            <column name="description" value="Full access"/>
+        </insert>
+        <insert tableName="roles">
+            <column name="name" value="ROLE_OPERATOR"/>
+            <column name="description" value="Operator access"/>
+        </insert>
+        <insert tableName="roles">
+            <column name="name" value="ROLE_VIEWER"/>
+            <column name="description" value="Read only"/>
+        </insert>
+
+        <rollback>
+            <delete tableName="roles">
+                <where>name IN ('ROLE_ADMIN','ROLE_OPERATOR','ROLE_VIEWER')</where>
+            </delete>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>
