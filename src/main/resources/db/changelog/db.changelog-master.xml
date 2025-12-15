@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!-- Include additional changesets located in changes/ and data/ -->
+    <include file="db/changelog/changes/004-create-movement-log.xml"/>
+
+    <changeSet id="001-create-security-tables" author="cadet">
+        <createTable tableName="roles">
+            <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true"/></column>
+            <column name="name" type="VARCHAR(20)"><constraints nullable="false" unique="true"/></column>
+        </createTable>
+
+        <createTable tableName="users">
+            <column name="id" type="BIGINT" autoIncrement="true"><constraints primaryKey="true"/></column>
+            <column name="username" type="VARCHAR(50)"><constraints nullable="false" unique="true"/></column>
+            <column name="password" type="VARCHAR(255)"><constraints nullable="false"/></column>
+            <column name="email" type="VARCHAR(100)"><constraints nullable="false" unique="true"/></column>
+            <column name="enabled" type="BOOLEAN" defaultValueBoolean="true"/>
+        </createTable>
+
+        <createTable tableName="user_roles">
+            <column name="user_id" type="BIGINT"><constraints nullable="false"/></column>
+            <column name="role_id" type="BIGINT"><constraints nullable="false"/></column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="user_roles" baseColumnNames="user_id" referencedTableName="users" referencedColumnNames="id" constraintName="fk_user_roles_user"/>
+        <addForeignKeyConstraint baseTableName="user_roles" baseColumnNames="role_id" referencedTableName="roles" referencedColumnNames="id" constraintName="fk_user_roles_role"/>
+
+        <insert tableName="roles"><column name="name" value="ROLE_ADMIN"/></insert>
+        <insert tableName="roles"><column name="name" value="ROLE_OPERATOR"/></insert>
+
+        <insert tableName="users">
+            <column name="username" value="admin"/>
+            <column name="password" value="$2a$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"/>
+            <column name="email" value="admin@army.gov"/>
+        </insert>
+        <sql>INSERT INTO user_roles (user_id, role_id) VALUES (1, 1)</sql>
+    </changeSet>
+
+</databaseChangeLog>

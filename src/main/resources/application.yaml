@@ -1,11 +1,25 @@
-# Spring Application Configuration
-spring:
-  application:
-    name: military-api
-
-  # Database Configuration
-  datasource:
-    url: jdbc:postgresql://localhost:5432/military_db
-    username: military_user
-    password: military_pass
-    driver-class-name: org.postgresql.Driver
+spring.application.name=military-warehouse
+  
+  # Database
+spring.datasource.url=jdbc:postgresql://localhost:5432/warehouse
+spring.datasource.username=postgres
+spring.datasource.password=password
+  
+  # JPA (Liquibase керує схемою)
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.show-sql=true
+  
+  # Liquibase
+spring.liquibase.change-log=classpath:db/changelog/db.changelog-master.xml
+  
+  # Redis
+spring.data.redis.host=localhost
+spring.data.redis.port=6379
+spring.cache.type=redis
+  
+  # JWT Secret (мін 32 символи)
+app.jwt.secret=5367566B59703373367639792F423F4528482B4D6251655468576D5A71347437
+app.jwt.expiration-ms=86400000
+  
+  # Actuator
+management.endpoints.web.exposure.include=health,metrics,prometheus
