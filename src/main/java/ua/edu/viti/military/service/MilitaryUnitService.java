@@ -11,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import ua.edu.viti.military.dto.request.MilitaryUnitCreateDTO;
 import ua.edu.viti.military.dto.request.MilitaryUnitUpdateDTO;
 import ua.edu.viti.military.dto.response.MilitaryUnitResponseDTO;
-import ua.edu.viti.military.dto.response.UnitTypeResponseDTO;
 import ua.edu.viti.military.entity.MilitaryUnit;
 import ua.edu.viti.military.entity.Personnel;
 import ua.edu.viti.military.entity.UnitType;
@@ -20,6 +19,7 @@ import ua.edu.viti.military.exception.ResourceNotFoundException;
 import ua.edu.viti.military.repository.MilitaryUnitRepository;
 import ua.edu.viti.military.repository.PersonnelRepository;
 import ua.edu.viti.military.repository.UnitTypeRepository;
+import ua.edu.viti.military.mapper.MilitaryUnitMapper;
 
 @Service
 @Transactional(readOnly = true)
@@ -30,13 +30,16 @@ public class MilitaryUnitService {
     private final MilitaryUnitRepository militaryUnitRepository;
     private final UnitTypeRepository unitTypeRepository;
     private final PersonnelRepository personnelRepository;
+    private final MilitaryUnitMapper militaryUnitMapper;
 
     public MilitaryUnitService(MilitaryUnitRepository militaryUnitRepository,
                                UnitTypeRepository unitTypeRepository,
-                               PersonnelRepository personnelRepository) {
+                               PersonnelRepository personnelRepository,
+                               MilitaryUnitMapper militaryUnitMapper) {
         this.militaryUnitRepository = militaryUnitRepository;
         this.unitTypeRepository = unitTypeRepository;
         this.personnelRepository = personnelRepository;
+        this.militaryUnitMapper = militaryUnitMapper;
     }
 
     @Transactional
@@ -84,8 +87,7 @@ public class MilitaryUnitService {
 
         MilitaryUnit saved = militaryUnitRepository.save(unit);
         log.info("Military unit created with ID: {}", saved.getId());
-
-        return toResponseDTO(saved);
+        return militaryUnitMapper.toResponseDTO(saved);
     }
 
     public MilitaryUnitResponseDTO getById(Long id) {
@@ -96,7 +98,7 @@ public class MilitaryUnitService {
                         "Підрозділ з ID " + id + " не знайдено"
                 ));
 
-        return toResponseDTO(unit);
+        return militaryUnitMapper.toResponseDTO(unit);
     }
 
     public List<MilitaryUnitResponseDTO> getAll(Long unitTypeId, Long parentUnitId) {
@@ -117,18 +119,13 @@ public class MilitaryUnitService {
             units = militaryUnitRepository.findAll();
         }
 
-        return units.stream()
-                .map(this::toResponseDTO)
-                .collect(Collectors.toList());
+        return units.stream().map(militaryUnitMapper::toResponseDTO).collect(Collectors.toList());
     }
 
     public List<MilitaryUnitResponseDTO> getTopLevelUnits() {
         log.debug("Fetching top level military units");
 
-        return militaryUnitRepository.findTopLevelUnits()
-                .stream()
-                .map(this::toResponseDTO)
-                .collect(Collectors.toList());
+        return militaryUnitRepository.findTopLevelUnits().stream().map(militaryUnitMapper::toResponseDTO).collect(Collectors.toList());
     }
 
     @Transactional
@@ -172,8 +169,7 @@ public class MilitaryUnitService {
 
         MilitaryUnit updated = militaryUnitRepository.save(unit);
         log.info("Military unit with ID {} updated successfully", id);
-
-        return toResponseDTO(updated);
+        return militaryUnitMapper.toResponseDTO(updated);
     }
 
     @Transactional
@@ -190,45 +186,5 @@ public class MilitaryUnitService {
         log.info("Military unit with ID {} deleted successfully", id);
     }
 
-    private MilitaryUnitResponseDTO toResponseDTO(MilitaryUnit entity) {
-        MilitaryUnitResponseDTO dto = new MilitaryUnitResponseDTO();
-        dto.setId(entity.getId());
-        dto.setName(entity.getName());
-        dto.setCode(entity.getCode());
-        dto.setUnitType(toUnitTypeDTO(entity.getUnitType()));
-
-        if (entity.getParentUnit() != null) {
-            dto.setParentUnitId(entity.getParentUnit().getId());
-            dto.setParentUnitName(entity.getParentUnit().getName());
-        }
-
-        if (entity.getCommander() != null) {
-            dto.setCommanderId(entity.getCommander().getId());
-            dto.setCommanderName(entity.getCommander().getLastName() + " " +
-                    entity.getCommander().getFirstName() + " " +
-                    (entity.getCommander().getMiddleName() != null ? entity.getCommander().getMiddleName() : ""));
-        }
-
-        dto.setLocation(entity.getLocation());
-        dto.setFormationDate(entity.getFormationDate());
-        dto.setStrength(entity.getStrength());
-        dto.setCurrentStrength(entity.getCurrentStrength());
-        dto.setCreatedAt(entity.getCreatedAt());
-        dto.setUpdatedAt(entity.getUpdatedAt());
-
-        return dto;
-    }
-
-    private UnitTypeResponseDTO toUnitTypeDTO(UnitType entity) {
-        UnitTypeResponseDTO dto = new UnitTypeResponseDTO();
-        dto.setId(entity.getId());
-        dto.setName(entity.getName());
-        dto.setCode(entity.getCode());
-        dto.setDescription(entity.getDescription());
-        dto.setHierarchy(entity.getHierarchy());
-        dto.setTypicalSize(entity.getTypicalSize());
-        dto.setCreatedAt(entity.getCreatedAt());
-        dto.setUpdatedAt(entity.getUpdatedAt());
-        return dto;
-    }
+    // Mapping moved to MilitaryUnitMapper and UnitTypeMapper (MapStruct)
 }

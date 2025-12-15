@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="001-create-initial-schema" author="script">
+        <comment>Initial schema for military template (units, unit_types, personnel, ranks, security_clearance)</comment>
+
+        <createTable tableName="unit_types">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(100)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="description" type="VARCHAR(500)"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+
+        <createTable tableName="military_units">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(200)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="unit_type_id" type="BIGINT"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="military_units" baseColumnNames="unit_type_id" referencedTableName="unit_types" referencedColumnNames="id" constraintName="fk_unit_unittype" onDelete="SET NULL"/>
+
+        <createTable tableName="ranks">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(100)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="security_clearance">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="level" type="VARCHAR(50)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="personnel">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="first_name" type="VARCHAR(100)"/>
+            <column name="last_name" type="VARCHAR(100)"/>
+            <column name="rank_id" type="BIGINT"/>
+            <column name="unit_id" type="BIGINT"/>
+            <column name="security_clearance_id" type="BIGINT"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseTableName="personnel" baseColumnNames="rank_id" referencedTableName="ranks" referencedColumnNames="id" constraintName="fk_personnel_rank" onDelete="SET NULL"/>
+        <addForeignKeyConstraint baseTableName="personnel" baseColumnNames="unit_id" referencedTableName="military_units" referencedColumnNames="id" constraintName="fk_personnel_unit" onDelete="SET NULL"/>
+        <addForeignKeyConstraint baseTableName="personnel" baseColumnNames="security_clearance_id" referencedTableName="security_clearance" referencedColumnNames="id" constraintName="fk_personnel_security" onDelete="SET NULL"/>
+
+        <rollback>
+            <dropTable tableName="personnel"/>
+            <dropTable tableName="security_clearance"/>
+            <dropTable tableName="ranks"/>
+            <dropTable tableName="military_units"/>
+            <dropTable tableName="unit_types"/>
+        </rollback>
+    </changeSet>
+
+</databaseChangeLog>

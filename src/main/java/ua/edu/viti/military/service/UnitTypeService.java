@@ -10,6 +10,7 @@ import ua.edu.viti.military.entity.UnitType;
 import ua.edu.viti.military.exception.DuplicateResourceException;
 import ua.edu.viti.military.exception.ResourceNotFoundException;
 import ua.edu.viti.military.repository.UnitTypeRepository;
+import ua.edu.viti.military.mapper.UnitTypeMapper;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -21,9 +22,11 @@ public class UnitTypeService {
     private static final Logger log = LoggerFactory.getLogger(UnitTypeService.class);
 
     private final UnitTypeRepository unitTypeRepository;
+    private final UnitTypeMapper unitTypeMapper;
 
-    public UnitTypeService(UnitTypeRepository unitTypeRepository) {
+    public UnitTypeService(UnitTypeRepository unitTypeRepository, UnitTypeMapper unitTypeMapper) {
         this.unitTypeRepository = unitTypeRepository;
+        this.unitTypeMapper = unitTypeMapper;
     }
 
     @Transactional
@@ -52,7 +55,7 @@ public class UnitTypeService {
         UnitType saved = unitTypeRepository.save(unitType);
         log.info("Unit type created with ID: {}", saved.getId());
 
-        return toResponseDTO(saved);
+        return unitTypeMapper.toResponseDTO(saved);
     }
 
     public UnitTypeResponseDTO getById(Long id) {
@@ -63,16 +66,16 @@ public class UnitTypeService {
                         "Тип підрозділу з ID " + id + " не знайдено"
                 ));
 
-        return toResponseDTO(unitType);
+        return unitTypeMapper.toResponseDTO(unitType);
     }
 
     public List<UnitTypeResponseDTO> getAll() {
         log.debug("Fetching all unit types");
 
         return unitTypeRepository.findAll()
-                .stream()
-                .map(this::toResponseDTO)
-                .collect(Collectors.toList());
+            .stream()
+            .map(unitTypeMapper::toResponseDTO)
+            .collect(Collectors.toList());
     }
 
     @Transactional
@@ -115,7 +118,7 @@ public class UnitTypeService {
         UnitType updated = unitTypeRepository.save(unitType);
         log.info("Unit type with ID {} updated successfully", id);
 
-        return toResponseDTO(updated);
+        return unitTypeMapper.toResponseDTO(updated);
     }
 
     @Transactional
@@ -132,16 +135,5 @@ public class UnitTypeService {
         log.info("Unit type with ID {} deleted successfully", id);
     }
 
-    private UnitTypeResponseDTO toResponseDTO(UnitType entity) {
-        UnitTypeResponseDTO dto = new UnitTypeResponseDTO();
-        dto.setId(entity.getId());
-        dto.setName(entity.getName());
-        dto.setCode(entity.getCode());
-        dto.setDescription(entity.getDescription());
-        dto.setHierarchy(entity.getHierarchy());
-        dto.setTypicalSize(entity.getTypicalSize());
-        dto.setCreatedAt(entity.getCreatedAt());
-        dto.setUpdatedAt(entity.getUpdatedAt());
-        return dto;
-    }
+    
 }

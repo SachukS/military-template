@@ -15,6 +15,7 @@ import ua.edu.viti.military.exception.BusinessLogicException;
 import ua.edu.viti.military.exception.DuplicateResourceException;
 import ua.edu.viti.military.exception.ResourceNotFoundException;
 import ua.edu.viti.military.repository.MilitaryUnitRepository;
+import ua.edu.viti.military.mapper.PersonnelMapper;
 import ua.edu.viti.military.repository.PersonnelRepository;
 
 import java.time.LocalDate;
@@ -29,12 +30,16 @@ public class PersonnelService {
 
     private final PersonnelRepository personnelRepository;
     private final MilitaryUnitRepository militaryUnitRepository;
+    private final PersonnelMapper personnelMapper;
 
     public PersonnelService(PersonnelRepository personnelRepository,
-                            MilitaryUnitRepository militaryUnitRepository) {
+                            MilitaryUnitRepository militaryUnitRepository,
+                            PersonnelMapper personnelMapper) {
         this.personnelRepository = personnelRepository;
         this.militaryUnitRepository = militaryUnitRepository;
+        this.personnelMapper = personnelMapper;
     }
+
 
     @Transactional
     public PersonnelResponseDTO create(PersonnelCreateDTO dto) {
@@ -73,8 +78,7 @@ public class PersonnelService {
 
         Personnel saved = personnelRepository.save(personnel);
         log.info("Personnel created with ID: {}", saved.getId());
-
-        return toResponseDTO(saved);
+        return personnelMapper.toResponseDTO(saved);
     }
 
     public PersonnelResponseDTO getById(Long id) {
@@ -85,7 +89,7 @@ public class PersonnelService {
                         "Персонал з ID " + id + " не знайдено"
                 ));
 
-        return toResponseDTO(personnel);
+        return personnelMapper.toResponseDTO(personnel);
     }
 
     public PersonnelResponseDTO getByMilitaryId(String militaryId) {
@@ -95,8 +99,7 @@ public class PersonnelService {
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Персонал з військовим ID " + militaryId + " не знайдено"
                 ));
-
-        return toResponseDTO(personnel);
+        return personnelMapper.toResponseDTO(personnel);
     }
 
     public List<PersonnelResponseDTO> getAll(Long unitId, Rank rank, SecurityClearance clearance) {
@@ -114,9 +117,7 @@ public class PersonnelService {
             personnelList = personnelRepository.findAll();
         }
 
-        return personnelList.stream()
-                .map(this::toResponseDTO)
-                .collect(Collectors.toList());
+        return personnelMapper.toResponseDTOList(personnelList);
     }
 
     public List<PersonnelResponseDTO> findContractsExpiringSoon(int days) {
@@ -127,7 +128,7 @@ public class PersonnelService {
         return personnelRepository.findByContractEndDateBefore(thresholdDate)
                 .stream()
                 .filter(p -> p.getContractEndDate().isAfter(LocalDate.now()))
-                .map(this::toResponseDTO)
+                .map(personnelMapper::toResponseDTO)
                 .collect(Collectors.toList());
     }
 
@@ -136,7 +137,7 @@ public class PersonnelService {
 
         return personnelRepository.findBySpecializationContaining(keyword)
                 .stream()
-                .map(this::toResponseDTO)
+                .map(personnelMapper::toResponseDTO)
                 .collect(Collectors.toList());
     }
 
@@ -194,8 +195,7 @@ public class PersonnelService {
 
         Personnel updated = personnelRepository.save(personnel);
         log.info("Personnel with ID {} updated successfully", id);
-
-        return toResponseDTO(updated);
+        return personnelMapper.toResponseDTO(updated);
     }
 
     @Transactional
@@ -225,30 +225,5 @@ public class PersonnelService {
         }
     }
 
-    private PersonnelResponseDTO toResponseDTO(Personnel entity) {
-        PersonnelResponseDTO dto = new PersonnelResponseDTO();
-        dto.setId(entity.getId());
-        dto.setMilitaryId(entity.getMilitaryId());
-        dto.setFirstName(entity.getFirstName());
-        dto.setLastName(entity.getLastName());
-        dto.setMiddleName(entity.getMiddleName());
-        dto.setRank(entity.getRank());
-        dto.setSpecialization(entity.getSpecialization());
-
-        if (entity.getUnit() != null) {
-            dto.setUnitId(entity.getUnit().getId());
-            dto.setUnitName(entity.getUnit().getName());
-        }
-
-        dto.setContractStartDate(entity.getContractStartDate());
-        dto.setContractEndDate(entity.getContractEndDate());
-        dto.setSecurityClearance(entity.getSecurityClearance());
-        dto.setMedicalCategory(entity.getMedicalCategory());
-        dto.setPhoneNumber(entity.getPhoneNumber());
-        dto.setEmail(entity.getEmail());
-        dto.setCreatedAt(entity.getCreatedAt());
-        dto.setUpdatedAt(entity.getUpdatedAt());
-
-        return dto;
-    }
+    // Mapping moved to PersonnelMapper (MapStruct)
 }

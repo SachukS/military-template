@@ -22,14 +22,27 @@ if %ERRORLEVEL% NEQ 0 (
 echo      Database started successfully!
 echo.
 
-REM Wait for database
-echo [2/3] Waiting for database to be ready...
-timeout /t 3 /nobreak > nul
-echo      Database is ready!
+REM Wait for database and Redis
+echo [2/3] Waiting for database and Redis to be ready...
+timeout /t 10 /nobreak > nul
+echo      Database and Redis are ready!
+echo.
+
+REM Build JAR if not exists
+echo [3/3] Ensuring JAR is built...
+if not exist target\military-template-1.0.0.jar (
+    call mvn clean package -DskipTests -q
+    if %ERRORLEVEL% NEQ 0 (
+        echo ERROR: Build failed!
+        pause
+        exit /b 1
+    )
+)
+echo      JAR ready!
 echo.
 
 REM Show links before starting
-echo [3/3] Starting Spring Boot application...
+echo [4/4] Starting Spring Boot application...
 echo.
 echo ========================================
 echo   Available URLs (after startup):
@@ -54,4 +67,4 @@ echo Press Ctrl+C to stop the server
 echo.
 
 REM Start application
-mvn spring-boot:run
+java -Xmx512m -jar target/military-template-1.0.0.jar

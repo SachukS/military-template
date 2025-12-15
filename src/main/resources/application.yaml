@@ -1,4 +1,3 @@
-# Spring Application Configuration
 spring:
   application:
     name: military-personnel-api
@@ -13,13 +12,29 @@ spring:
   # JPA Configuration
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
     show-sql: true
     properties:
       hibernate:
         format_sql: true
         dialect: org.hibernate.dialect.PostgreSQLDialect
     open-in-view: false
+
+  # Liquibase
+  liquibase:
+    enabled: false
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    drop-first: false
+
+  # Redis / Cache
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 60000
+
+  cache:
+    type: simple
 
 # SpringDoc OpenAPI Configuration
 springdoc:
@@ -44,3 +59,19 @@ server:
   error:
     include-message: always
     include-binding-errors: always
+
+# JWT Configuration (override in prod via environment variables)
+app:
+  jwt:
+    secret: ThisIsADevSecretKeyAtLeastThirtyTwoCharsLongForHS256!!!
+    expiration-ms: 86400000
+
+# Actuator / Metrics
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
